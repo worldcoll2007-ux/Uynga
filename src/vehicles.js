@@ -15,7 +15,7 @@
  const kits={};
  const spec=k=>{const t=sc[k];if(!t||t.old)return null;
   const wE=t.W*.87-.045,y0=t.sill+.02,f=Zx(t.top,t.L,.07),r=Zx(t.top,-t.L,.07);
-  return{t,wE,y0,Hf:f-y0,Hr:r-y0,L:t.L,st:k==="cross"||k==="suv"?1:k==="saloon"?2:0,sp:t.split?1:0}};
+  return{t,wE,y0,Hf:f-y0,Hr:r-y0,L:t.L,st:k==="cross"||k==="suv"?1:k==="saloon"||k==="gt"?2:0,sp:t.split?1:0}};
  const kitGeo=k=>{if(k in kits)return kits[k];const s=spec(k);if(!s)return kits[k]=null;
   const g=new ft,K=[],NU=22,NV=12;
   const prof=v=>{const a=[[-.02,.1],[0,.5],[.1,.86],[.3,1],[.62,.95],[.82,.7],[.94,.34],[1,.02]];for(let i=1;i<a.length;i++)if(v<=a[i][0]){const q=(v-a[i-1][0])/(a[i][0]-a[i-1][0]);return a[i-1][1]+(a[i][1]-a[i-1][1])*q}return 0};
