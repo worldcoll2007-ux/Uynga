@@ -173,6 +173,18 @@ P('molotov:{n:"Молотов",i:"fire",thr:1,rate:.9,am:"molotov"}}','molotov:{
 P('function og(s){','function og(s){const G5=UP.gun&&UP.gun(s);if(G5)return G5;');
 // Хойд том шил дундуураа хүрээтэй: src/vehicles.js
 P('ku(n,O,(X,Z)=>G(X,Z)?null:[R.glass,yt,0]);','ku(n,O,(X,Z)=>G(X,Z)?null:[R.glass,yt,0]);UP.spine(e,L,O,I,t,s);');
+// Цагаан өнгийн хавтан бүр нэг цэгээс өнгөө авна: ирмэг дээрх цагаан цэгэн зураас арилна
+P('uv(t,e,n){return[(t%Qo','uv(t,e,n){if(t===15)e=n=.5;return[(t%Qo');
+// Дөрвөн спорт машин: src/cars4.js
+P('static model(t){return ub[t]||(ub[t]=(()=>{let e=ag(t)','static model(t){return ub[t]||(ub[t]=(()=>{if(UP.C4[t])return UP.m4(t);let e=ag(t)');
+P('let i=this.mat=ci(e,{tint:this.tint','let i=this.mat=this.V.x4?UP.mat4(this,e):ci(e,{tint:this.tint');
+P('M.world.spots.push(Ob),M.vehs=','M.world.spots.push(Ob),UP.spots4(M.world.spots),M.vehs=');P('M.sv=M.vehs[M.vehs.length-1]','M.sv=M.vehs.find(t=>t.story)');
+P('let at=i.pow*1e3/i.mass*(this.sh>0?.35:1);','let at=i.pow*1e3/i.mass*(this.sh>0?.35:1)*(this.pm||1);');P('b*(i.bike?6.4:6.9*(.62+.38*i.off))','b*(i.bike?6.4:6.9*(.62+.38*i.off)*(this.tm||1))');
+P('dt=b*1.02,ut=b*(e.hb?.25:1.12)','dt=b*1.02*(this.fg||1),ut=b*(e.hb?.25:1.12)*(this.rg||1)');P('1-(E>0?E*E*.25:E*E*.16)','1-(E>0?E*E*(this.rw||.25):E*E*.16)');
+P('a>4&&Math.abs(ot)>.05&&(Q+=It(ot*(e.hb?.55:.85),-.42,.42))','this.df>.12&&a>4?Q=tt(Q+It(ot*.85,-.42,.42),It(1.25*(ot+P*.62),-.62,.62),Math.min(1,this.df*1.4)):a>4&&Math.abs(ot)>.05&&(Q+=It(ot*(e.hb?.55:.85),-.42,.42))');
+P('e.lod(n<(e.near.visible?UP.nd+5:UP.nd)||e===t,n)','e.lod(n<(e.near.visible?UP.nd+5:UP.nd)*(ss&&e.V.x4?.62:1)||e===t,n)');
+P('M.fv=ce(M.fv||o,o,12,s)','M.fv=ce(M.fv||o,o+(UP.fov4||0),12,s)');P('for(let e of["car","moto","diesel"])for(let n of[0,1])s.push(["e"+e+n','for(let e of["car","moto","diesel","sport"])for(let n of[0,1])s.push(["e"+e+n');
+P('l=s==="car"?[[92','l=s==="sport"?[[104,.017,.85],[212,.012,.92],[424,.0076,.80],[815,.0044,.62],[1480,.0025,.36]]:s==="car"?[[92');
 // Галын булан: src/hall.js. Налуу газрын хашаа: багана, сараалж нь босоо хэвээр, төмөр нь газар дагана
 P('Gt(s,i,22.6,n,-32.6),s.box(22.6,-32.6,0,1.35,.55,n-1,n+1.35),jn(s,"ГАЛЫН БУЛАН","#c2282a","#ffffff",1.5,.32,23,n+1.55,-32.02,0)','UP.fire5(s)');
 P('i.push(p-o[0],v-r,x-o[1],0,u,0),i.push(0,0,0,0,0,Math.atan2(b-g,m));for(let C of e.pl?[.14,1.02]:[.12,.86,1.08])i.box(0,C,0,m,.035,.035,{c:n});let y=Math.round(m/.22);for(let C=0;C<y;C++)i.box(-m/2+m*(C+.5)/y,.02,0,.026,1.22+C%2*.04,.026,{c:n,f:"xXzZ"});','i.push(p-o[0],v-r,x-o[1],0,u,0);const th=Math.atan2(b-g,m),tn=(b-g)/m,cs=Math.cos(th);for(let C of e.pl?[.14,1.02]:[.12,.86,1.08])i.push(0,C,0,0,0,th).box(0,0,0,m/cs+.012,.035,.035,{c:n}).pop();let y=Math.round(m/.22);for(let C=0;C<y;C++){const X=-m/2+m*(C+.5)/y;i.box(X,.02+tn*X,0,.026,1.22+C%2*.04,.026,{c:n,f:"xXzZ"})}i.push(0,0,0,0,0,th);');
@@ -188,11 +200,11 @@ P('i.thr?`×${z.inv.molotov||0}`:"Гар зэвсэг"','i.thr?`×${z.inv.moloto
 P('t:R.carpet??15,','');
 // Сургуулийн хашааны зүүн талын онгорхой хаалга: үргэлжилсэн төмөр хашаа
 P('mv(s,[105.3,-59.9],[106.4,-52.6],1)','ea(s,[[105.3,-59.9],[106.4,-52.6]])');
-P('CR().catch(',fs.readFileSync('src/vehicles.js','utf8')+'\n'+fs.readFileSync('src/world-ui.js','utf8')+'\n'+fs.readFileSync('src/gait.js','utf8')+'\n'+fs.readFileSync('src/school.js','utf8')+'\n'+fs.readFileSync('src/perf.js','utf8')+'\n'+fs.readFileSync('src/guns.js','utf8')+'\n'+fs.readFileSync('src/gear.js','utf8')+'\n'+fs.readFileSync('src/places.js','utf8')+'\n'+fs.readFileSync('src/hall.js','utf8')+'\n'+fs.readFileSync('src/hud.js','utf8')+'\n'+fs.readFileSync('src/khangai.js','utf8')+'\n'+fs.readFileSync('src/match.js','utf8')+'\nCR().catch(');
+P('CR().catch(',fs.readFileSync('src/vehicles.js','utf8')+'\n'+fs.readFileSync('src/world-ui.js','utf8')+'\n'+fs.readFileSync('src/gait.js','utf8')+'\n'+fs.readFileSync('src/school.js','utf8')+'\n'+fs.readFileSync('src/perf.js','utf8')+'\n'+fs.readFileSync('src/guns.js','utf8')+'\n'+fs.readFileSync('src/gear.js','utf8')+'\n'+fs.readFileSync('src/cars4.js','utf8')+'\n'+fs.readFileSync('src/places.js','utf8')+'\n'+fs.readFileSync('src/hall.js','utf8')+'\n'+fs.readFileSync('src/hud.js','utf8')+'\n'+fs.readFileSync('src/khangai.js','utf8')+'\n'+fs.readFileSync('src/match.js','utf8')+'\nCR().catch(');
 // Far cars: the simplifier averaged opposite faces of a wheel to an empty normal, which the shader turned into "not a number" and bloom into a white lamp.
 P('let C=y[12],S=$hy(y[3],y[4],y[5])||1;for(let P=0;P<3;P++)x[w*3+P]','let C=y[12],S=$hy(y[3],y[4],y[5]);if(S<.03*C){const q=[0,0,0],e=j=>[h[j][0]/h[j][12],h[j][1]/h[j][12],h[j][2]/h[j][12]];for(let j=0;j<u.length;j+=3){if(u[j]!==w&&u[j+1]!==w&&u[j+2]!==w)continue;const a=e(u[j]),b=e(u[j+1]),c=e(u[j+2]),n=[(b[1]-a[1])*(c[2]-a[2])-(b[2]-a[2])*(c[1]-a[1]),(b[2]-a[2])*(c[0]-a[0])-(b[0]-a[0])*(c[2]-a[2]),(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])],o=n[0]*y[0]+n[1]*(y[1]-.6*C)+n[2]*y[2]*.2<0?-1:1;for(let k=0;k<3;k++)q[k]+=n[k]*o}S=$hy(q[0],q[1],q[2]);if(S<1e-9){q[0]=0;q[1]=1;q[2]=0;S=1}y[3]=q[0];y[4]=q[1];y[5]=q[2]}for(let P=0;P<3;P++)x[w*3+P]');
 P('vec3 c=min(texture(tC,min((v+d*uE)*uS,uM)).rgb,vec3(40.));float l=max(c.r,max(c.g,c.b));','vec3 c=texture(tC,min((v+d*uE)*uS,uM)).rgb;if(!(c.r+c.g+c.b>=0.))return vec3(0.);c=min(c,vec3(40.));float l=max(c.r,max(c.g,c.b));');
-if(process.env.DBG)js=js.replace('CR().catch(','M.UP=UP;CR().catch(');
+if(process.env.DBG)js=js.replace('CR().catch(','M.UP=UP;UP.Zn=()=>Zn;UP.ri=ri;UP.wt=wt;UP.zt=zt;CR().catch(');
 const H=(a,b)=>{const c=html.split(a).length-1;if(c!==1){bad=1;console.log('HTML',c,a)}else html=html.split(a).join(b)};
 const a=html.indexOf('<script>')+8,b=html.indexOf('</script>',a);
 let head=html.slice(0,a),tail=html.slice(b);html=head;

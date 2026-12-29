@@ -27,8 +27,8 @@
  const dt0=UP.dt;UP.dt=e=>{const d=dt0(e);return W&&!el.hidden&&!(M.net&&M.net.on)?d*.22:d};
 
  /* ---------- товчлуур зөөх, томруулах ---------- */
- const FOOT=["joy","bfire","baim","bjump","brel","bcr","brun","wpn","m5m"],CAR=["dl","dri","dgas","dbrk","dhb","dfire","dexit","dhorn","dlt","dmus","dsl","dsr","speed","dwh"],ALL=[...FOOT,...CAR];
- const NM={speed:"Хурд хэмжигч",joy:"Алхах",bfire:"Буудах",baim:"Онилох",bjump:"Үсрэх",brel:"Цэнэглэх",bcr:"Бөхийх",brun:"Гүйх",wpn:"Зэвсэг",dl:"Зүүн",dri:"Баруун",dgas:"Хаз",dbrk:"Тоормос",dhb:"Гулсах",dfire:"Буудах",dexit:"Буух",dhorn:"Дуут дохио",dlt:"Гэрэл",dmus:"Хөгжим",dsl:"Зүүн дохио",dsr:"Баруун дохио",dwh:"Хүрд",m5m:"Эмчлэх"};
+ const FOOT=["joy","bfire","baim","bjump","brel","bcr","brun","wpn","m5m"],CAR=["dl","dri","dgas","dbrk","dhb","dnos","dled","dfire","dexit","dhorn","dlt","dmus","dsl","dsr","speed","dwh"],ALL=[...FOOT,...CAR];
+ const NM={speed:"Хурд хэмжигч",joy:"Алхах",bfire:"Буудах",baim:"Онилох",bjump:"Үсрэх",brel:"Цэнэглэх",bcr:"Бөхийх",brun:"Гүйх",wpn:"Зэвсэг",dl:"Зүүн",dri:"Баруун",dgas:"Хаз",dbrk:"Тоормос",dhb:"Гулсах",dnos:"Нитро",dled:"LED",dfire:"Буудах",dexit:"Буух",dhorn:"Дуут дохио",dlt:"Гэрэл",dmus:"Хөгжим",dsl:"Зүүн дохио",dsr:"Баруун дохио",dwh:"Хүрд",m5m:"Эмчлэх"};
  const cfg=()=>zt.hud||(zt.hud={});const app=()=>{const c=cfg();for(const id of ALL){const e=mt(id);if(!e)continue;const o=c[id];e.style.translate=o?`${(o.x*innerWidth).toFixed(1)}px ${(o.y*innerHeight).toFixed(1)}px`:"";e.style.scale=o&&o.s!==1?o.s:""}};
  UP.hudApply=app;addEventListener("resize",app);const w0=UP.warm;UP.warm=()=>{app();w0()};
  const bar=document.createElement("div");bar.id="hed";bar.hidden=!0;bar.innerHTML='<b></b><button data-a="-">−</button><button data-a="+">+</button><button data-a="sw">Машин / Явган</button><button data-a="r">Анхны байрлал</button><button data-a="ok" class="go">Болсон</button>';document.body.append(bar);const cov=document.createElement("div");cov.id="hec";cov.hidden=!0;document.body.append(cov);

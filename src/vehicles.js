@@ -13,7 +13,7 @@
 
  /* ---------- sculpted front and rear bodywork ---------- */
  const kits={};
- const spec=k=>{const t=sc[k];if(!t||t.old)return null;
+ const spec=k=>{const t=sc[k];if(!t||t.old||t.x4)return null;
   const wE=t.W*.87-.045,y0=t.sill+.02,f=Zx(t.top,t.L,.07),r=Zx(t.top,-t.L,.07);
   return{t,wE,y0,Hf:f-y0,Hr:r-y0,L:t.L,st:k==="cross"||k==="suv"?1:k==="saloon"||k==="gt"?2:0,sp:t.split?1:0}};
  const kitGeo=k=>{if(k in kits)return kits[k];const s=spec(k);if(!s)return kits[k]=null;
@@ -140,7 +140,7 @@ void face(inout vec3 c){fM=0.;fG=0.;fE=vec3(0.);float x=vK.x,X=abs(x),y=vK.y,W=u
  fl.frustumCulled=!1;fl.renderOrder=16;In.add(fl);let fn=0;
  const flare=(v,lx,ly,lz,d,r,g,b,s,pw=2)=>{if(fn>=NF)return;const c=Math.cos(v.yaw),n=Math.sin(v.yaw),x=v.x+c*lx+n*lz,Z=v.z-n*lx+c*lz,y=v.y+ly-Math.sin(v.pitch)*lz;
   const ex=he.position.x-x,ez=he.position.z-Z,l=$hy(ex,ez)||1,f=(ex*n+ez*c)/l*d;if(f<.02)return;const k=Math.pow(f,pw),i=fn++;fp0[i*3]=x;fp0[i*3+1]=y;fp0[i*3+2]=Z;fc[i*3]=r*k;fc[i*3+1]=g*k;fc[i*3+2]=b*k;fs1[i]=s};
- const lampAt=k=>{const s=spec(k);if(s)return{x:s.wE*.74,y:s.y0+s.Hf*.8,z:s.L+.05,rx:s.wE*.82,ry:s.y0+s.Hr*(s.sp?.61:.72),rz:-s.L-.04};const t=sc[k==="amb"?"van":k];if(!t)return{x:0,y:.92,z:.85,rx:0,ry:.68,rz:-.98,one:1};
+ const lampAt=k=>{if(sc[k]&&sc[k].lp)return sc[k].lp;const s=spec(k);if(s)return{x:s.wE*.74,y:s.y0+s.Hf*.8,z:s.L+.05,rx:s.wE*.82,ry:s.y0+s.Hr*(s.sp?.61:.72),rz:-s.L-.04};const t=sc[k==="amb"?"van":k];if(!t)return{x:0,y:.92,z:.85,rx:0,ry:.68,rz:-.98,one:1};
   return{x:t.W-(t.round?.21:.14),y:Zx(t.top,t.L,.07)-.15,z:t.L+.04,rx:t.W-.14,ry:t.bed?.68:Zx(t.top,-t.L,.07)-.25,rz:-t.L-.05}};
  const la0={};
 

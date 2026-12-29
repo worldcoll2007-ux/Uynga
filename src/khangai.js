@@ -107,7 +107,7 @@
  };
  UP.kitType=k=>["gt","saloon","sedan","hyb","hyb2"].includes(k)?2:1;
  const kit=UP.kit;
- UP.kit=v=>{kit(v);const q=v.trim??(v.id%4===1?UP.kitType(v.k):0);
+ UP.kit=v=>{kit(v);const q=v.V.x4?0:v.trim??(v.id%4===1?UP.kitType(v.k):0);
   if(q&&!v.dead&&v.k!=="amb"){const m=new B.Mesh(hardware(v.k,q),v.mat);m.receiveShadow=m.castShadow=true;m.name="equipment";v.b.add(m)}
  };
  UP.hardware=hardware;

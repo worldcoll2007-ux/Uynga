@@ -61,7 +61,7 @@
  /* хаалганы хэсгийг хавтгайгаар яг таслаж авна: ирмэг нь шулуун, зузаан нь хаалттай */
  const cuts=new WeakMap,belt=(s,q)=>Zx(s.top,q,.07)+.075;
  const cut5=(g,sd,s,b,glass)=>{const id=sd+(glass?"g":"b");let c=cuts.get(g);c||cuts.set(g,c={});if(c[id])return c[id];
-  const N=["position","normal","uv","color","aTint"].filter(k=>g.attributes[k]),A=N.map(k=>g.attributes[k]),sz=A.map(a=>a.itemSize),off=[];let st=0;for(const n of sz){off.push(st);st+=n}
+  const N=["position","normal","uv","color","aTint","aX"].filter(k=>g.attributes[k]),A=N.map(k=>g.attributes[k]),sz=A.map(a=>a.itemSize),off=[];let st=0;for(const n of sz){off.push(st);st+=n}
   const get=i=>{const v=new Float32Array(st);A.forEach((a,j)=>{for(let k=0;k<sz[j];k++)v[off[j]+k]=a.array[i*sz[j]+k]});return v},mix=(a,q,t)=>{const v=new Float32Array(st);for(let i=0;i<st;i++)v[i]=a[i]+(q[i]-a[i])*t;return v};
   const I=g.index.array,out=[[],[]],put=(k,p)=>{for(let i=1;i<p.length-1;i++)out[k].push(p[0],p[i],p[i+1])},nz=off[1],ti=off[N.indexOf("aTint")],ci5=off[N.indexOf("color")];
   const pl=[v=>v[2]-b.z0,v=>b.z1-v[2],...glass?[]:[v=>v[1]-b.y0,v=>belt(s,v[2])-v[1]]],xm=glass?s.W*.45:s.W-.19;
