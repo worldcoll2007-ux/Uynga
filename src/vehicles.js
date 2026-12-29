@@ -82,6 +82,10 @@ void face(inout vec3 c){fM=0.;fG=0.;fE=vec3(0.);float x=vK.x,X=abs(x),y=vK.y,W=u
   m.customProgramCacheKey=()=>"upface";return m};
 
  /* wheel arch liner (upper arc only) and detailed alloy wheel */
+ /* Rear window: one bar down the middle, from the roof to the boot. Paint-coloured on the GT, two door frames on the van, slim black on the others. */
+ UP.spine=(e,L,O,I,t,s)=>{if(t.bed||t.canvas||t.noback)return;const g=s==="gt",w=g?.060:s==="van"?.075:s==="suv"?.050:.026,h=g?.013:.008,m=(O[0].length-1)/2,bk=[.018,.018,.020];
+  for(let i=0;i<L.length-1&&(L[i]+L[i+1])/2<I;i++){const a=O[i][m],b=O[i+1][m],dy=b[1]-a[1],dz=b[2]-a[2],l=Math.hypot(dy,dz);if(l<.004)continue;e.push(0,(a[1]+b[1])/2,(a[2]+b[2])/2,-Math.atan2(dy,dz),0,0);
+   if(g){e.box(0,-.016,0,w+.030,.022,l+.010,{c:bk});e.box(0,-.002,0,w,h+.002,l+.012,{c:yt,a:1})}else{e.box(0,-.014,0,w,.014+h,l+.010,{c:bk});if(s==="van")e.box(0,h-.002,0,.008,.004,l+.01,{c:[.10,.10,.10]})}e.pop()}};
  UP.liner=(e,Z,o,t,X,h)=>{const y0=t.sill+.01,a0=Math.asin(cl((y0-t.r)/h,-.9,.9)),N=16,xo=Z*(o-.06),xi=Z*(o-.38),pt=k=>{const a=a0+(Math.PI-2*a0)*k/N;return[t.r+Math.sin(a)*h*.985,X+Math.cos(a)*h*.985]};
   for(let k=0;k<N;k++){const a=pt(k),b=pt(k+1);e.quad([xo,a[0],a[1]],[xo,b[0],b[1]],[xi,b[0],b[1]],[xi,a[0],a[1]],15,bi);e.quad([xi,a[0],a[1]],[xi,b[0],b[1]],[xi,y0,b[1]],[xi,y0,a[1]],15,bi)}};
  UP.wheel=(r,w)=>{const e=new ft,T=A("#18191b"),T2=A("#222326"),al=A("#b9bec4"),al2=A("#7d8288"),dk=A("#1b1c1f"),st=A("#8b8783");e.push(0,0,0,0,0,Math.PI/2);const h=w/2,a=[];
@@ -219,7 +223,7 @@ void face(inout vec3 c){fM=0.;fG=0.;fE=vec3(0.);float x=vK.x,X=abs(x),y=vK.y,W=u
   const k=(t.sit?"s":"")+(t.arm||"")+(t.crawl?"c":""),dt=now-b.at,jump=$hy(root[12]-b.rx,root[14]-b.rz)>1.2||dt>.25||dt<0||t.base||b.base;
   if(jump||b.at<0){b.f=null}else if(k!==b.k){mI4.fromArray(b.root).invert();b.f=b.p.map(a=>mA4.fromArray(a).premultiply(mI4).toArray());b.t=0}
   b.k=k;b.at=now;b.base=!!t.base;b.rx=root[12];b.rz=root[14];(b.root||(b.root=new Float32Array(16))).set(root);
-  if(b.f){b.t+=dt/.2;if(b.t>=1)b.f=null;else{const e=b.t*b.t*(3-2*b.t);mB4.fromArray(b.root);for(let i=0;i<L.length;i++){if(L[i]===root)continue;const m=mA4.fromArray(b.f[i]).premultiply(mB4).elements,o=L[i];for(let j=0;j<16;j++)o[j]=m[j]+(o[j]-m[j])*e}}}
+  if(b.f){b.t+=dt/(k.startsWith("punch")?.06:.2);if(b.t>=1)b.f=null;else{const e=b.t*b.t*(3-2*b.t);mB4.fromArray(b.root);for(let i=0;i<L.length;i++){if(L[i]===root)continue;const m=mA4.fromArray(b.f[i]).premultiply(mB4).elements,o=L[i];for(let j=0;j<16;j++)o[j]=m[j]+(o[j]-m[j])*e}}}
   for(let i=0;i<L.length;i++)b.p[i].set(L[i])};
 
  /* ---------- sun shafts and speed blur ---------- */

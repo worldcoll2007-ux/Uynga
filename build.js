@@ -168,9 +168,26 @@ P('if(z.dead||M.state==="title")return;let{x:s','if(z.dead||M.state==="title"||U
 P('for(let g of M.zom.l){if(g.die)continue;let b=g.x-e.x','for(let g of UP.tgts(M.zom.l)){if(g.die)continue;let b=g.x-e.x');P('for(let e of M.zom.l){if(e.die)continue;let n=e.x-z.x','for(let e of UP.tgts(M.zom.l)){if(e.die)continue;let n=e.x-z.x');
 P('dmg(t,e,n,i,o,r){if(t.die)return;','dmg(t,e,n,i,o,r){if(t.pvp)return UP.hitP(t.pvp,e,n,r);if(t.die)return;');P('for(let a of M.zom.l)!a.die&&$hy(a.x-n.x,a.z-n.z)<.7','for(let a of UP.tgts(M.zom.l))!a.die&&$hy(a.x-n.x,a.z-n.z)<.7');
 P('t:7,net:1})','t:7,net:t.i})');
-P('zo=["axe","bat","pistol","shotgun","ak","rifle","molotov"]','zo=["axe","bat","pistol","shotgun","ak","rifle","molotov","m4","smg","lmg"]');
+P('zo=["axe","bat","pistol","shotgun","ak","rifle","molotov"]','zo=["axe","bat","pistol","shotgun","ak","rifle","molotov","m4","smg","lmg","fist"]');
 P('molotov:{n:"Молотов",i:"fire",thr:1,rate:.9,am:"molotov"}}','molotov:{n:"Молотов",i:"fire",thr:1,rate:.9,am:"molotov"},m4:{n:"Карбин",i:"gun",dmg:32,rate:.085,mag:30,am:"a762",auto:1,sp:.011,rec:.0105,r:260,rl:1.8,nz:105,len:.66},smg:{n:"Автомат гар буу",i:"gun",dmg:23,rate:.068,mag:32,am:"a9",auto:1,sp:.02,rec:.008,r:95,rl:1.6,nz:75,len:.42},lmg:{n:"Пулемёт",i:"gun",dmg:33,rate:.09,mag:75,am:"a762",auto:1,sp:.022,rec:.013,r:240,rl:3.4,nz:120,len:.78}}');
 P('function og(s){','function og(s){const G5=UP.gun&&UP.gun(s);if(G5)return G5;');
+// Хойд том шил дундуураа хүрээтэй: src/vehicles.js
+P('ku(n,O,(X,Z)=>G(X,Z)?null:[R.glass,yt,0]);','ku(n,O,(X,Z)=>G(X,Z)?null:[R.glass,yt,0]);UP.spine(e,L,O,I,t,s);');
+// Галын булан: src/hall.js. Налуу газрын хашаа: багана, сараалж нь босоо хэвээр, төмөр нь газар дагана
+P('Gt(s,i,22.6,n,-32.6),s.box(22.6,-32.6,0,1.35,.55,n-1,n+1.35),jn(s,"ГАЛЫН БУЛАН","#c2282a","#ffffff",1.5,.32,23,n+1.55,-32.02,0)','UP.fire5(s)');
+P('i.push(p-o[0],v-r,x-o[1],0,u,0),i.push(0,0,0,0,0,Math.atan2(b-g,m));for(let C of e.pl?[.14,1.02]:[.12,.86,1.08])i.box(0,C,0,m,.035,.035,{c:n});let y=Math.round(m/.22);for(let C=0;C<y;C++)i.box(-m/2+m*(C+.5)/y,.02,0,.026,1.22+C%2*.04,.026,{c:n,f:"xXzZ"});','i.push(p-o[0],v-r,x-o[1],0,u,0);const th=Math.atan2(b-g,m),tn=(b-g)/m,cs=Math.cos(th);for(let C of e.pl?[.14,1.02]:[.12,.86,1.08])i.push(0,C,0,0,0,th).box(0,0,0,m/cs+.012,.035,.035,{c:n}).pop();let y=Math.round(m/.22);for(let C=0;C<y;C++){const X=-m/2+m*(C+.5)/y;i.box(X,.02+tn*X,0,.026,1.22+C%2*.04,.026,{c:n,f:"xXzZ"})}i.push(0,0,0,0,0,th);');
+P('i.box(-m/2,-.3,0,.09,1.65,.09,{c:w}),d===f-1&&i.box(m/2,-.3,0,.09,1.65,.09,{c:w})','i.box(-m/2,-.42-(b-g)/2,0,.09,1.77,.09,{c:w}),d===f-1&&i.box(m/2,-.42+(b-g)/2,0,.09,1.77,.09,{c:w})');
+// Хоосон гар: зэвсэггүй явах, цохих (src/hud.js тойргоос сонгоно)
+P('nn={axe:{','nn={fist:{n:"Хоосон гар",i:"axe",melee:1,bare:1,dmg:15,r:1.6,rate:.36,st:2.5},axe:{');P('z.at=.001,z.am=0','z.at=.001,z.pn=(z.pn||0)+1,z.am=0');
+P('arm:t.melee||t.thr?z.at||o?"melee":"swing":o?"aim":t.one?"swing":"low"','arm:t.bare?z.at?z.pn&1?"punchL":"punchR":"swing":t.melee||t.thr?z.at||o?"melee":"swing":o?"aim":t.one?"swing":"low"');
+P('arm:m.melee||m.thr?l.ta||g?"melee":"swing"','arm:m.bare?l.ta?"punchR":"swing":m.melee||m.thr?l.ta||g?"melee":"swing"');
+P('D==="talk"){let K=l*2.1;','D==="punchR"||D==="punchL"){let K=Math.sin(Math.min(1,G*1.5)*Math.PI),R=D==="punchR",q=[-1.02-K*.50,.30-K*.34,-.06],w5=[-1.05,.34,-.06];L=R?q:w5,N=R?-1.75+K*1.62:-1.85,F=R?[w5[0],-w5[1],.06]:[q[0],-q[1],.06],U=R?-1.85:-1.75+K*1.62}if(D==="talk"){let K=l*2.1;');
+P('t.melee||t.thr?(r.position.set(','t.bare?(r.position.set(0,-.2+Math.abs(Math.sin(z.ph))*.011*c,-.36),r.rotation.set(0,0,0)):t.melee||t.thr?(r.position.set(');
+P('i.thr?`×${z.inv.molotov||0}`:"Гар зэвсэг"','i.thr?`×${z.inv.molotov||0}`:i.bare?"Хоосон гар":"Гар зэвсэг"');P('oa("wn",i.n+','oa("wn",(i.bare?"Зэвсэггүй":i.n)+');
+// Машины шал: хивсний хээний цэнхэр хэсэг шил мэт гялалзаж, зураас болж харагддаг байсан
+P('t:R.carpet??15,','');
+// Сургуулийн хашааны зүүн талын онгорхой хаалга: үргэлжилсэн төмөр хашаа
+P('mv(s,[105.3,-59.9],[106.4,-52.6],1)','ea(s,[[105.3,-59.9],[106.4,-52.6]])');
 P('CR().catch(',fs.readFileSync('src/vehicles.js','utf8')+'\n'+fs.readFileSync('src/world-ui.js','utf8')+'\n'+fs.readFileSync('src/gait.js','utf8')+'\n'+fs.readFileSync('src/school.js','utf8')+'\n'+fs.readFileSync('src/perf.js','utf8')+'\n'+fs.readFileSync('src/guns.js','utf8')+'\n'+fs.readFileSync('src/gear.js','utf8')+'\n'+fs.readFileSync('src/places.js','utf8')+'\n'+fs.readFileSync('src/hall.js','utf8')+'\n'+fs.readFileSync('src/hud.js','utf8')+'\n'+fs.readFileSync('src/khangai.js','utf8')+'\n'+fs.readFileSync('src/match.js','utf8')+'\nCR().catch(');
 // Far cars: the simplifier averaged opposite faces of a wheel to an empty normal, which the shader turned into "not a number" and bloom into a white lamp.
 P('let C=y[12],S=$hy(y[3],y[4],y[5])||1;for(let P=0;P<3;P++)x[w*3+P]','let C=y[12],S=$hy(y[3],y[4],y[5]);if(S<.03*C){const q=[0,0,0],e=j=>[h[j][0]/h[j][12],h[j][1]/h[j][12],h[j][2]/h[j][12]];for(let j=0;j<u.length;j+=3){if(u[j]!==w&&u[j+1]!==w&&u[j+2]!==w)continue;const a=e(u[j]),b=e(u[j+1]),c=e(u[j+2]),n=[(b[1]-a[1])*(c[2]-a[2])-(b[2]-a[2])*(c[1]-a[1]),(b[2]-a[2])*(c[0]-a[0])-(b[0]-a[0])*(c[2]-a[2]),(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])],o=n[0]*y[0]+n[1]*(y[1]-.6*C)+n[2]*y[2]*.2<0?-1:1;for(let k=0;k<3;k++)q[k]+=n[k]*o}S=$hy(q[0],q[1],q[2]);if(S<1e-9){q[0]=0;q[1]=1;q[2]=0;S=1}y[3]=q[0];y[4]=q[1];y[5]=q[2]}for(let P=0;P<3;P++)x[w*3+P]');
