@@ -211,7 +211,7 @@ void face(inout vec3 c){fM=0.;fG=0.;fE=vec3(0.);float x=vK.x,X=abs(x),y=vK.y,W=u
  /* ---------- characters: weight, lean and pose blending ---------- */
  const bd={ly:0,vy:0,roll:0,lean:0,dip:0,on:1,v:0};
  UP.body=s=>{const v=$hy(z.vx,z.vz),yr=Ze(bd.ly,z.yaw)/Math.max(s,.004),ac=(v-bd.v)/Math.max(s,.004);bd.ly=z.yaw;bd.v=v;
-  bd.roll=ce(bd.roll,z.on?cl(-yr*v*.0065,-.16,.16):0,8,s);bd.lean=ce(bd.lean,z.on?cl(ac*.011,-.12,.16):.08,7,s);z.on&&!bd.on&&(bd.dip=cl(-bd.vy*.07,.12,.5));bd.on=z.on;z.on||(bd.vy=z.vy);bd.dip=ce(bd.dip,0,7,s);
+  bd.roll=ce(bd.roll,z.on?cl(-yr*Math.max(0,v-3)*.004,-.07,.07):0,5,s);bd.lean=ce(bd.lean,z.on?cl(ac*.011,-.12,.16):.08,7,s);z.on&&!bd.on&&(bd.dip=cl(-bd.vy*.07,.12,.5));bd.on=z.on;z.on||(bd.vy=z.vy);bd.dip=ce(bd.dip,0,7,s);
   return{roll:bd.roll,lean:bd.lean,cr:cl(z.cr+bd.dip*.8+(z.on?0:.22*Yt(1-Math.abs(z.vy)/6)),0,1)}};
  const mI4=new B.Matrix4,mA4=new B.Matrix4,mB4=new B.Matrix4;
  UP.pose=(rig,t,n)=>{const L=dd.L,b=rig.bx||(rig.bx={p:L.map(()=>new Float32Array(16)),f:null,t:0,k:"",at:-9}),root=n.root,now=M.time;

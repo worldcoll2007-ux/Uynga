@@ -72,7 +72,7 @@ P('uniform vec4 uG,uH,uSf;uniform float uMb;','uniform vec4 uG,uH,uSf,uPj,uSv,uI
 P('uSf:Db(),uMb:{value:0}}','uSf:Db(),uMb:{value:0},uPj:Db(),uSv:Db(),uIc:Db(),uHz:Db(),uRf:{value:0},uGd:{value:0},tD:sa(),tR:sa()}');
 P('    if(uMb>.001){','    #ifdef SF\n    {if(uRf>.5){vec2 e3=uE*1.6;vec4 rf=(texture(tR,v+vec2(e3.x,e3.y*.5))+texture(tR,v+vec2(-e3.x,-e3.y*.5))+texture(tR,v+vec2(0.,e3.y*2.))+texture(tR,v-vec2(0.,e3.y*2.)))*.25;c=c*(1.-rf.a)+rf.rgb;}float dp=texture(tD,min(v*uS,uM)).x;if(dp<.999995){float zz=uPj.z*uPj.w/(uPj.w-dp*(uPj.w-uPj.z));vec3 ry=vec3((v*2.-1.)*uPj.xy,1.);float ln=length(ry),D=zz*ln;ry/=ln;float cs=max(dot(ry,uSv.xyz),0.);float f=1.-exp(-max(D-6.,0.)*uIc.w);c+=uIc.rgb*f*(pow(cs,4.)*.55+pow(cs,22.)*.65)*uSv.w;c=mix(c,uHz.rgb*vec3(.86,.93,1.04),(1.-exp(-D*uHz.w))*.75);}}\n    #endif\n    if(uMb>.001){');
 P('float l=dot(c,vec3(.2126,.7152,.0722));c=mix(vec3(l),c,uG.y);','float l=dot(c,vec3(.2126,.7152,.0722));c=mix(vec3(l),c,uG.y);c*=mix(vec3(1.),mix(vec3(.90,.95,1.10),vec3(1.09,1.005,.86),smoothstep(.06,.62,l)),uGd*.85);c=mix(c,c*vec3(.965,.99,1.03),(1.-uGd)*(1.-smoothstep(.0,.35,l))*.8);');
-P('UP={};var vy=','UP={bp:{value:1},nd:32,fd:34};var vy=');
+P('UP={};var vy=','UP={bp:{value:1},nd:32,fd:34,lp:{value:new Float32Array(24)}};var vy=');
 P('sp(),await zR(),','UP.dress(),sp(),await zR(),');
 P('oa("use",(ss?"":"E  ")+e0.t)','oa("use",e0.t)');
 P('diffuseColor.rgb*=1.-uWet*.22;`).replace','diffuseColor.rgb*=1.-uWet*.22;if(vCl<.5){float q=dot(diffuseColor.rgb,vec3(.3,.59,.11));diffuseColor.rgb=mix(vec3(q),diffuseColor.rgb,.84)*mix(1.,1.16,smoothstep(.06,.2,q));}`).replace');
@@ -86,13 +86,30 @@ P('sat=tt(1.07,.96,s)','sat=tt(1.10+.10*M.sky.cur.c,.96,s)');P('t0.con=tt(.13,.0
 P('diffuseColor.rgb*=1.-uWet*.28*step(vTi,4.5);${t.paint','if(vColor.r>1.25&&vColor.r<1.35&&vColor.b>1.1&&vWN.y>.97){vec3 wq=(inverse(viewMatrix)*vec4(-vViewPosition,1.)).xyz;float a=gN(wq.xz*.13),b=gN(wq.xz*.71+9.),c=gN(wq.xz*3.7),d=gN(wq.xz*17.),l=dot(diffuseColor.rgb,vec3(.333));vec3 gv=mix(vec3(.150,.147,.142),vec3(.245,.215,.170),smoothstep(.38,.70,a*.6+b*.4));gv*=(.72+.34*c+.30*d)*mix(.80,1.12,smoothstep(.25,.75,l));gv*=1.-.42*smoothstep(.66,.80,b*.55+c*.45);diffuseColor.rgb=gv;}diffuseColor.rgb*=1.-uWet*.28*step(vTi,4.5);${t.paint');
 P('e.lod(n<(e.near.visible?38:32)||e===t,n)','e.lod(n<(e.near.visible?UP.nd+5:UP.nd)||e===t,n)');
 P('a<34&&c<.02||this.t>0&&a<120','a<UP.fd&&c<.02||this.t>0&&a<140');
-P('M.fsh.update(M.fx0,M.fy0,M.fz0,s,.016)','M.fsh.update(M.fx0,M.fy0,M.fz0,s,.016)&&UP.ph&&(dn.shadowMap.needsUpdate=!1)');
+// сүүдэр: ойрын сүүдрийг кадр бүр шинэчилнэ (хөдөлгөөнтэй машин анивчиж, хүний сүүдэр хоцордог байсан)
+P('yI++%(Ke.lv>1?3:2)||(dn.shadowMap.needsUpdate=!0)','dn.shadowMap.needsUpdate=!0');
+// гүйлт, алхалт: src/gait.js
+P('h+=p*1.1,f+=p*.72,u+=p*1.8,d+=p*1.55;','let rg=i>0&&!s.sit&&!s.crawl?UP.gait(a,c):null;if(rg){h=tt(h,rg.h,i);f=tt(f,rg.f,i);u=tt(u,rg.u,i);d=tt(d,rg.d,i)}h+=p*1.1,f+=p*.72,u+=p*1.8,d+=p*1.55;');
+P('r=.4*o+.42*i,a=s.ph||0','r=.44*o,a=s.ph||0');P('Math.max(0,Math.cos(a))*(.66*o+.85*i)','Math.max(0,Math.cos(a))*.70*o');P('Math.max(0,-Math.cos(a))*(.66*o+.85*i)','Math.max(0,-Math.cos(a))*.70*o');
+P('v=Math.max(b(h,u),b(f,d));s.sit&&','v=Math.max(b(h,u),b(f,d));rg&&(v=tt(v,rg.v,i*(1-p)));s.sit&&');
+P('k=.42*o+.6*i,F=[-Math.sin(a)*k+E+.04,0,.1+.02*m],L=[Math.sin(a)*k+E+.04,0,-.1-.02*m],U=-.2-i*1.15-Math.max(0,Math.sin(a))*.18*o,N=-.2-i*1.15-Math.max(0,-Math.sin(a))*.18*o,','k=.40*o+.26*i,F=[Math.sin(a)*k+E+.04+i*.14,-.22*i,.1+.02*m+.04*i],L=[-Math.sin(a)*k+E+.04+i*.14,.22*i,-.1-.02*m-.04*i],U=-.2-i*1.04-Math.max(0,-Math.sin(a))*(.18*o+.08*i),N=-.2-i*1.04-Math.max(0,Math.sin(a))*(.18*o+.08*i),');
+P('it((h-u)*.92),0,0),Fi(t.ftR,t.shR,0,-qm,-.012,it((f-d)*.92),0,0)','it((h-u)*.92+(rg?rg.pl*i:0)),0,0),Fi(t.ftR,t.shR,0,-qm,-.012,it((f-d)*.92+(rg?rg.pr*i:0)),0,0)');
+js=js.split('?2.35:3.1').join('?2.62:3.1');
+P('S=Math.floor(z.ph/Math.PI)','S=Math.floor(z.ph/Math.PI+.25)');P('It(v/2.6,.3,1),10,s)','(v<2.2?It(v/2.2,.3,1):Math.min(1.4,1+(v-2.2)*.42)),10,s)');
+// 1-р сургууль: шалан дээр гэрлийн ойлт, гүн сүүдэртэй коридор, жижиг ширхэгтэй боржин, хаалганууд
+P('n&&(i.uniforms.uTint=n),i.uniforms.skT=gt.skT','n&&(i.uniforms.uTint=n),i.uniforms.uLp=UP.lp,i.uniforms.skT=gt.skT');P('float gH(vec2 p){return fract(sin(dot(p,vec2(12.','uniform vec4 uLp[6];float gH(vec2 p){return fract(sin(dot(p,vec2(12.');
+P('outgoingLight+=fract(vTi)*(.02+.55*f)*vec3(.93,.97,1.);}','outgoingLight=outgoingLight*.60+fract(vTi)*(.02+.42*f)*vec3(.93,.97,1.);vec3 wP=(inverse(viewMatrix)*vec4(-vViewPosition,1.)).xyz,wR=reflect(normalize(wP-cameraPosition),vec3(0.,1.,0.));wR.xz+=(vec2(gN(wP.xz*7.),gN(wP.zx*7.+3.))-.5)*.035;if(vWN.y>.9)for(int j=0;j<6;j++){vec4 L=uLp[j];if(L.w<.1)continue;float t=(L.y-wP.y)/max(wR.y,.02);vec2 q=wP.xz+wR.xz*t-L.xz;if(L.w<.75)q=q.yx;q.x=max(abs(q.x)-.6,0.);float s=.07+.035*t,e=dot(q,q)/(s*s);outgoingLight+=(exp(-e)*.62+exp(-e*.07)*.075)*(.45+1.1*f)*vec3(.95,.99,1.)*step(t,16.);}}');
+P('Tr=(s,t,e,n)=>{$u.push([s,t-.35,e])','Tr=(s,t,e,n)=>{$u.push([s,t-.35,e,n])');P('s.lamps=$u.map(p=>c(p[0],p[2],p[1]))','s.lamps=$u.map(p=>{let q=c(p[0],p[2],p[1]);return[q[0],q[2],q[1],p[3]||0]})');
+P('n+=i[3]*.62/(1+(o*o+r*r+a*a)*.42)}return n=1-Math.exp(-n*1.35)','n+=i[3]*.74/(1+(o*o+r*r+a*a)*.60)}return n=1-Math.exp(-n*1.22)');
+P('a("#b59f8a");for(let h=0;h<5200;h++)','a("#a89a8c");for(let h=0;h<9000;h++)');P('let u=1.5+i()*4;n.fillRect(i()*kt,i()*kt,u,u*(.6+i()*.7))','let u=.7+i()*2.1;n.fillRect(i()*kt,i()*kt,u,u*(.6+i()*.7))');
+P('totalEmissiveRadiance+=diffuseColor.rgb*fract(vTi)*vec3(1.02,1.,.95)','totalEmissiveRadiance+=diffuseColor.rgb*pow(fract(vTi),1.45)*vec3(.98,1.,.99)');P('pvc:[[0,.13,R.plank,[1.7,1.05,.72],1.6]','pvc:[[0,.13,R.plank,[1.75,1.28,.86],1.6]');P('t=6.5*Yt((6.5-r)/1.5)','t=3.6*Yt((6.5-r)/1.5)');P('lv=A("#eaa23a")','lv=A("#eab23a")');
+P('Pt(-21.5,e+.95,-1.36,.6,.75,.14,A("#c2221c"))','UP.sch(av,Pt,A,e,n),Pt(-21.5,e+.95,-1.36,.6,.75,.14,A("#c2221c"))');
 // замын мөрний зураглалыг Web Worker дээр зурна (src/perf.js)
 P('paint(t,e,n){let i=this.g1,o=this.g2,','paint(t,e,n,R){let i=R?R[0]:this.g1,o=R?R[1]:this.g2,');
 P('let u=i.getImageData(0,0,yi,yi).data,','if(R)return;let u=i.getImageData(0,0,yi,yi).data,');
 P('for(;this.q.length&&(this.first||performance.now()-a<n);){let[,h,f,u]=this.q.pop()','if(!this.first&&UP.nearq&&UP.nearq(this));else for(;this.q.length&&(this.first||performance.now()-a<n);){let[,h,f,u]=this.q.pop()');
 P('(h>9||this.dirty','(h>(z.car?16:9)||this.dirty');
-P('CR().catch(',fs.readFileSync('src/vehicles.js','utf8')+'\n'+fs.readFileSync('src/world-ui.js','utf8')+'\n'+fs.readFileSync('src/perf.js','utf8')+'\nCR().catch(');
+P('CR().catch(',fs.readFileSync('src/vehicles.js','utf8')+'\n'+fs.readFileSync('src/world-ui.js','utf8')+'\n'+fs.readFileSync('src/gait.js','utf8')+'\n'+fs.readFileSync('src/perf.js','utf8')+'\nCR().catch(');
 if(process.env.DBG)js=js.replace('CR().catch(','M.UP=UP;CR().catch(');
 const H=(a,b)=>{const c=html.split(a).length-1;if(c!==1){bad=1;console.log('HTML',c,a)}else html=html.split(a).join(b)};
 const a=html.indexOf('<script>')+8,b=html.indexOf('</script>',a);
