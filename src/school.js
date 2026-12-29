@@ -39,7 +39,7 @@
   le={f:"pvc",b:.09,l:[[-22.7,3.1,0,1.2]]};un(le,"z",-1.42,-23.2,Xi,0,0,lo,1);un(le,"z",1.42,-23.2,Xi,0,0,lo,-1);Li(-23.25,Xi,-1.42,1.42,.02,R.marble,[1,1,1],1.2,1);ho(-23.2,Xi,-1.42,1.42,lo);
   Qt.box(-23.07,3.03,0,.05,.17,.42,{c:[.02,.6,.16],a:2});
   for(const k of[-1,1]){Ue(-22.8,k*1.52,.55,.1,-.38,lo)}
-  jn(s,["СПОРТ ЗААЛ"],"#2f6ea8","#ffffff",.95,.2,t.x+10.5,s.sy+_t+2.28,t.z+Ge+.07,0);le=null;
+  le=null;
   const i=s.sy;
   s.plat({x:t.x-24.8,z:t.z,r:0,hx:1.6,hz:1.4,hi:1,f:(p,q)=>{const x=p-24.8;return Math.abs(q)>1.25||x<-26.4||x>-23.45?-1e9:i+.02+Nt*It((-23.5-x)/2.6,0,1)}});
   /* floors of the art hall: lobby and stage high, hall lower, five steps between them */
