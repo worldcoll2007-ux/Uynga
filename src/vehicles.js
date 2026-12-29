@@ -165,7 +165,7 @@ void face(inout vec3 c){fM=0.;fG=0.;fE=vec3(0.);float x=vK.x,X=abs(x),y=vK.y,W=u
   if(me!==UP.lm){UP.lm=me;UP.sig=0;sgT=0;if(me&&!z.seat&&nt>.45&&!M.hl)M.hl=1}
   if(me&&UP.sig&&UP.sig<3){const a=Math.abs(me.st)>.16;a?sgT=1:sgT&&Math.abs(me.st)<.05&&me.speed>2&&(UP.sig=0,sgT=0)}else sgT=0;
   let bw=0;
-  for(const v of M.vehs){if(!v.g){continue}const d=$hy(v.x-he.position.x,v.z-he.position.z);v.km&&(v.km.visible=d<170);if(d>260)continue;
+  for(const v of M.vehs){if(!v.g){continue}const d=$hy(v.x-he.position.x,v.z-he.position.z);v.km&&(v.km.visible=d<UP.kd);if(d>260)continue;
    const mine=v===me,dr=mine||v.rem||!play&&v===M.sv,ok=!v.dead&&(v.hp>0||v.rem),I=mine?v._in:null,f=v.vf;
    const hd=ok&&(mine?!!M.hl:dr&&nt>.35)?1:0,brk=ok&&I&&!z.seat&&(I.brk>.05&&f>.25||I.hb)?1:0,rev=ok&&I&&!z.seat&&I.brk>.05&&f<=.25?1:0,sg=mine&&ok?UP.sig:0,hz=ok&&v.hp<v.V.hp*.12&&dr?3:sg;
    v.lh=ce(v.lh||0,hd,16,s);v.lb=ce(v.lb||0,brk,brk?30:14,s);v.lr=ce(v.lr||0,rev,20,s);const il=blink*(hz===1||hz===3),ir=blink*(hz===2||hz===3);
@@ -228,7 +228,7 @@ void face(inout vec3 c){fM=0.;fG=0.;fE=vec3(0.);float x=vK.x,X=abs(x),y=vK.y,W=u
   if(k<.01){U.uSf.value.set(0,0,0,0);return}
   const u=P.mSh.uniforms;u.tD.value=o.depthTexture;u.uSu.value.set(T1.x*.5+.5,T1.y*.5+.5,he.aspect,1);P.blit(P.mSh,P.s0);const c=gt.sc.value;U.tS.value=P.s0.texture;U.uSf.value.set(c.r*k*.55,c.g*k*.52,c.b*k*.46,0)};
  UP.mb=0;{const r0=M.render;M.render=()=>{const c=z.car,U=M.post&&M.post.mF&&M.post.mF.uniforms;if(M.state==="title"){fl.visible=cones.visible=!1}
-   if(U&&U.uMb){const w=zt.mb&&c&&M.state==="play"&&(zt.q==="high"||zt.q==="ultra")?!M.fp*Yt((c.speed-17)/28)*.02:0;U.uMb.value=w}r0()}}
+   if(U&&U.uMb){const w=(ss?zt.mb===2:zt.mb)&&c&&M.state==="play"&&(zt.q==="high"||zt.q==="ultra")?!M.fp*Yt((c.speed-17)/28)*.02:0;U.uMb.value=w}r0()}}
 
  /* ---------- HUD, keys, touch, menu ---------- */
  const hudE=document.createElement("div");hudE.id="tel";hudE.innerHTML='<i>◀</i><b>N</b><i>▶</i>';mt("speed").append(hudE);const [hl,hg,hr]=hudE.children;let hk="";
@@ -239,5 +239,5 @@ void face(inout vec3 c){fM=0.;fG=0.;fE=vec3(0.);float x=vK.x,X=abs(x),y=vK.y,W=u
  addEventListener("keydown",e=>{if(e.repeat||typing(e)||M.state!=="play"||!z.car)return;const c=e.code;c==="KeyZ"?sig(1):c==="KeyC"?(sig(2),e.stopImmediatePropagation()):c==="KeyG"?sig(3):c==="KeyB"&&(UP.back=1)},!0);
  addEventListener("keyup",e=>{e.code==="KeyB"&&(UP.back=0)});addEventListener("blur",()=>UP.back=0);
  for(const [id,n] of[["dsl",1],["dsr",2]]){let t=0;const b=mt(id);b.addEventListener("pointerdown",e=>{e.preventDefault();e.stopPropagation();sig(n);clearTimeout(t);t=setTimeout(()=>{UP.sig=0;sig(3)},550)});for(const k of["pointerup","pointercancel","pointerleave"])b.addEventListener(k,()=>clearTimeout(t))}
- UP.menu=()=>{const p=mt("pbody");if(!mt("m1")||mt("mblr"))return;p.insertAdjacentHTML("beforeend",'<div class="row">Хурдны бүдгэрэл <span class="seg" id="mblr"><button data-v="0">Унтраах</button><button data-v="1">Асаах</button></span></div>');Ys("mblr",zt.mb?"1":"0",n=>{zt.mb=+n;pn.set("cfg",zt)})};
+ UP.menu=()=>{const p=mt("pbody");if(!mt("m1")||mt("mblr"))return;p.insertAdjacentHTML("beforeend",'<div class="row">Хурдны бүдгэрэл <span class="seg" id="mblr"><button data-v="0">Унтраах</button><button data-v="1">Асаах</button></span></div>');Ys("mblr",(ss?zt.mb===2:zt.mb)?"1":"0",n=>{zt.mb=+n?(ss?2:1):0;pn.set("cfg",zt)})};
 }

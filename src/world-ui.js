@@ -1,7 +1,7 @@
 /* ===== UYANGA upgrade module, stage 2: light, reflections, mud, glass HUD, garage, character, key bindings ===== */
 {
  const V3=B.Vector3,cl=(x,a,b)=>x<a?a:x>b?b:x,T1=new V3,T2=new V3,M3=new B.Matrix3;
- const hq=()=>(zt.q==="high"||zt.q==="ultra")&&(!M.gv||M.gv.lv<2);
+ const hq=()=>(zt.q==="high"||zt.q==="ultra")&&(!M.gv||M.gv.lv<2)&&(M.pr||1)>.66;
 
  /* ---------- light scattering, golden grade and wet reflections ---------- */
  UP.post2=(P,r,a,o)=>{const U=P.mF.uniforms;if(!o.depthTexture)return;const S=M.sky,d=S.u.sun.value,e=he.projectionMatrix.elements,n=S.night||0,c=S.cur;
@@ -23,8 +23,8 @@
  const NS="http://www.w3.org/2000/svg",sv0=mt("spg"),A0=-130,A1=130,pt=(a,r)=>{const t=(a-90)*Math.PI/180;return[100+Math.cos(t)*r,100+Math.sin(t)*r]},arc=(r,a,b)=>{const p=pt(a,r),q=pt(b,r);return`M${p[0].toFixed(2)} ${p[1].toFixed(2)}A${r} ${r} 0 ${b-a>180?1:0} 1 ${q[0].toFixed(2)} ${q[1].toFixed(2)}`};
  {let t="";for(let i=0;i<=20;i++){const a=A0+(A1-A0)*i/20,m=i%2===0,p=pt(a,86),q=pt(a,m?76:80);t+=`<path d="M${p}L${q}" stroke="${i>16?"#ff6a55":"#fff"}" stroke-opacity="${m?.8:.35}" stroke-width="${m?2:1.2}"/>`;if(i%4===0){const n=pt(a,64);t+=`<text x="${n[0]}" y="${n[1]+3.5}">${i*10}</text>`}}
   sv0.innerHTML=`<circle cx="100" cy="100" r="98" class="bg"/><path d="${arc(92,A0,A1)}" class="tr"/><path id="ga" d="${arc(92,A0,A1)}" pathLength="100" class="ar"/><path d="${arc(52,A0,A1)}" class="tr t2"/><path id="gr" d="${arc(52,A0,A1)}" pathLength="100" class="rp"/>${t}<g id="gn"><path d="M98.4 58L100 17L101.6 58Z"/></g>`}
- const ga=mt("ga"),gr=mt("gr"),gn=mt("gn"),ic=[...document.querySelectorAll("#gic i")];let gs=0,gk="";
- const gauge=c=>{const v=cl(c.speed*3.6,0,200);gs+=(v-gs)*.35;const f=gs/200,r=cl(c.rpm||0,0,1),k=(gs*2|0)+"|"+(r*60|0);if(k!==gk){gk=k;ga.style.strokeDashoffset=100-f*100;gr.style.strokeDashoffset=100-r*100;gn.setAttribute("transform",`rotate(${(A0+(A1-A0)*f).toFixed(1)} 100 100)`)}
+ const ga=mt("ga"),gr=mt("gr"),gn=mt("gn"),ic=[...document.querySelectorAll("#gic i")];let gs=0,gk="",gt0=0;const GI=ss?.075:.034;
+ const gauge=c=>{if(M.time-gt0<GI&&M.time>=gt0)return;gt0=M.time;const v=cl(c.speed*3.6,0,200);gs+=(v-gs)*.6;const f=gs/200,r=cl(c.rpm||0,0,1),k=Math.round(gs)+"|"+(r*30|0);if(k!==gk){gk=k;ga.style.strokeDashoffset=100-f*100;gr.style.strokeDashoffset=100-r*100;gn.setAttribute("transform",`rotate(${(A0+(A1-A0)*f).toFixed(1)} 100 100)`)}
   const I=c._in||{};[M.hl,I.hb,c.fuel<c.V.tank*.14,c.hp<c.V.hp*.35].forEach((x,i)=>{x=!!x;ic[i]._x!==x&&(ic[i]._x=x,ic[i].classList.toggle("on",x))})};
 
  /* ---------- character: outfit, cap, vest, pack ---------- */
