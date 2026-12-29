@@ -8,6 +8,8 @@
 - `src/hud.css`: дэлгэцийн загвар
 - `build.js`: бүгдийг нэгтгэж `public/index.html` үүсгэнэ
 
+Сайт: https://uyanga-ruby.vercel.app
+
 `main` салбар руу орсон өөрчлөлт бүрийг Vercel өөрөө угсарч, сайтыг шинэчилнэ.
 
 Компьютер дээр угсрах: `node build.js`
