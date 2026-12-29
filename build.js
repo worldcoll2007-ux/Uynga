@@ -91,4 +91,4 @@ H('<div class="bars"><div class="bar" id="bh">','<div class="bars"><div class="b
 H('Tab цүнх, M зураг','Tab цүнх, M зураг. Машинд: Z/C эргэх дохио, G аваарын дохио, B арагш харах, V 4 камер');
 if(bad)process.exit(1);
 new (require('vm').Script)(js);
-fs.mkdirSync('public',{recursive:true});fs.writeFileSync('public/index.html',html+js+tail);console.log('ok',(html+js+tail).length);
+fs.mkdirSync('public',{recursive:true});for(const f of['index.html','uyanga-mongol.html'])fs.writeFileSync('public/'+f,html+js+tail);console.log('ok',(html+js+tail).length);
