@@ -38,7 +38,7 @@
 
  /* ---------- жолооны хүрдийг тусад нь салгаж, гартай хамт эргүүлнэ ---------- */
  const SW={};UP.swCut=(e,s,i0,x,y,q)=>{const g=new ft,I=e.i.splice(i0),lo=Math.min(...I),n=e.p.length/3-lo,m=new B.Matrix4().compose(new B.Vector3(x,y,q),new B.Quaternion().setFromEuler(new B.Euler(-1.12,0,0)),new B.Vector3(1,1,1)).invert(),v=new B.Vector3;for(let k=0;k<n;k++){const j=lo+k;v.set(e.p[j*3],e.p[j*3+1],e.p[j*3+2]).applyMatrix4(m);g.p.push(v.x,v.y,v.z);v.set(e.n[j*3],e.n[j*3+1],e.n[j*3+2]).transformDirection(m);g.n.push(v.x,v.y,v.z);g.u.push(e.u[j*2],e.u[j*2+1]);{const r=$hy(g.p[g.p.length-3],g.p[g.p.length-2]),b=r<.135?.17:.045;g.c.push(Math.max(e.c[j*3],b),Math.max(e.c[j*3+1],b),Math.max(e.c[j*3+2],b*1.05))};g.a.push(e.a[j])}g.i=I.map(k=>k-lo);e.p.length=lo*3;e.n.length=lo*3;e.u.length=lo*2;e.c.length=lo*3;e.a.length=lo;SW[s]={f:g,x,y,q,g:null}};
- const WA=v=>It((v.st||0)*3.1,-1.9,1.9);
+ const WA=v=>It((v.st||0)*-3.1,-1.9,1.9);/* v.st>0 turns right; the wheel axis looks at the driver, so right is a negative angle */
  const kit=UP.kit;UP.kit=v=>{kit(v);if(!v.g)return;const w=SW[v.k]||(v.k==="amb"?SW.van:null);if(w&&!v.V.bike){w.g||(w.g=w.f.build());const m=v.sw=new B.Mesh(w.g,v.mat);m.position.set(w.x,w.y,w.q);m.rotation.order="XYZ";m.rotation.x=-1.12;m.frustumCulled=!1;v.b.add(m)}
 };
  const un=UP.un;UP.un=v=>{un(v);v.sw=null;v.dr5&&(v.dr5=null)};
