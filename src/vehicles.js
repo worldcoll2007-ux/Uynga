@@ -170,9 +170,10 @@ void face(inout vec3 c){fM=0.;fG=0.;fE=vec3(0.);float x=vK.x,X=abs(x),y=vK.y,W=u
    const hd=ok&&(mine?!!M.hl:dr&&nt>.35)?1:0,brk=ok&&I&&!z.seat&&(I.brk>.05&&f>.25||I.hb)?1:0,rev=ok&&I&&!z.seat&&I.brk>.05&&f<=.25?1:0,sg=mine&&ok?UP.sig:0,hz=ok&&v.hp<v.V.hp*.12&&dr?3:sg;
    v.lh=ce(v.lh||0,hd,16,s);v.lb=ce(v.lb||0,brk,brk?30:14,s);v.lr=ce(v.lr||0,rev,20,s);const il=blink*(hz===1||hz===3),ir=blink*(hz===2||hz===3);
    if(v.ku){v.ku.uL.value.set(v.lh,v.lb,v.lr,v.lh);v.ku.uI.value.set(il,ir,dr&&ok?1:0)}
+   if(v.V.bike&&(il||ir))for(const a of[1,-1])(a>0?il:ir)&&(flare(v,a*.205,.86,.58,1,1.9,.75,.05,.44,.5),flare(v,a*.17,.665,-1.03,-1,1.9,.75,.05,.44,.5));
    if(v.lh+v.lb+v.lr>.02||il||ir){const p=la0[v.k]||(la0[v.k]=lampAt(v.k)),b=v.bk||[0,0,0,0],g=.35+nt*.9;for(const i of p.one?[0]:[1,-1]){const F=i<0?1:0,x=p.x*i,X=p.rx*i;
-     if(!b[F]){v.lh>.02&&flare(v,x,p.y,p.z,1,1.15*g*v.lh,1.07*g*v.lh,.94*g*v.lh,.55+nt*.2,6);(i>0?il:ir)&&flare(v,x*1.12,p.y,p.z,1,1.3*g,.5*g,.03,.42,1)}
-     if(!b[2+F]){const r=v.lh*.55+v.lb*1.7;r>.02&&flare(v,X,p.ry,p.rz,-1,1.25*g*r,.05*g*r,.03*g*r,.42+v.lb*.35,1);v.lr>.02&&flare(v,X*.8,p.ry,p.rz,-1,1.1*g*v.lr,1.05*g*v.lr,g*v.lr,.45,1);(i>0?il:ir)&&flare(v,X,p.ry-.06,p.rz,-1,1.3*g,.5*g,.03,.42,1)}}}
+     if(!b[F]){v.lh>.02&&flare(v,x,p.y,p.z,1,1.15*g*v.lh,1.07*g*v.lh,.94*g*v.lh,.55+nt*.2,6);!p.one&&(i>0?il:ir)&&flare(v,x*1.12,p.y,p.z,1,1.3*g,.5*g,.03,.42,1)}
+     if(!b[2+F]){const r=v.lh*.55+v.lb*1.7;r>.02&&flare(v,X,p.ry,p.rz,-1,1.25*g*r,.05*g*r,.03*g*r,.42+v.lb*.35,1);v.lr>.02&&flare(v,X*.8,p.ry,p.rz,-1,1.1*g*v.lr,1.05*g*v.lr,g*v.lr,.45,1);!p.one&&(i>0?il:ir)&&flare(v,X,p.ry-.06,p.rz,-1,1.3*g,.5*g,.03,.42,1)}}}
    if(d<70){v.speed>.3&&track(v);if(d<34&&!v.wear&&!v.V.bike&&!wear&&!bw){v.wear=1;if(!v.own&&!v.story&&v.hp<v.V.hp*.62){bw=1;const n=1+(hs(v.id,1,2)>.45);for(let i=0;i<n;i++){const a=hs(v.id,i,5)*6.283,dx=-Math.sin(a),dz=-Math.cos(a),L=v.V.len/2,W=v.V.hw,t=Math.min(W/Math.max(Math.abs(dx),.01),L/Math.max(Math.abs(dz),.01));dent(v,-dx*t,-dz*t,dx,dz,.07+hs(v.id,i,9)*.13)}v.dhp=v.hp}}}
    if(v.dhp!=null&&v.hp>v.dhp+v.V.hp*.2)heal(v);else if(v.dhp!=null&&v.hp<v.dhp)v.dhp=v.hp}
   wear=bw;
@@ -212,7 +213,7 @@ void face(inout vec3 c){fM=0.;fG=0.;fE=vec3(0.);float x=vK.x,X=abs(x),y=vK.y,W=u
  const bd={ly:0,vy:0,roll:0,lean:0,dip:0,on:1,v:0};
  UP.body=s=>{const v=$hy(z.vx,z.vz),yr=Ze(bd.ly,z.yaw)/Math.max(s,.004),ac=(v-bd.v)/Math.max(s,.004);bd.ly=z.yaw;bd.v=v;
   bd.roll=ce(bd.roll,z.on?cl(-yr*Math.max(0,v-3)*.004,-.07,.07):0,5,s);bd.lean=ce(bd.lean,z.on?cl(ac*.011,-.12,.16):.08,7,s);z.on&&!bd.on&&(bd.dip=cl(-bd.vy*.07,.12,.5));bd.on=z.on;z.on||(bd.vy=z.vy);bd.dip=ce(bd.dip,0,7,s);
-  return{roll:bd.roll,lean:bd.lean,cr:cl(z.cr+bd.dip*.8+(z.on?0:.22*Yt(1-Math.abs(z.vy)/6)),0,1)}};
+  const F=UP.fore&&UP.fore[z.cur],am=F&&(Ct.aim||M.sf>0)&&!z.at;bd.tw=ce(bd.tw||0,am?1:0,12,s);return{fo:F,tw:-.42*bd.tw,look:.4*bd.tw,roll:bd.roll,lean:bd.lean,cr:cl(z.cr+bd.dip*.8+(z.on?0:.22*Yt(1-Math.abs(z.vy)/6)),0,1)}};
  const mI4=new B.Matrix4,mA4=new B.Matrix4,mB4=new B.Matrix4;
  UP.pose=(rig,t,n)=>{const L=dd.L,b=rig.bx||(rig.bx={p:L.map(()=>new Float32Array(16)),f:null,t:0,k:"",at:-9}),root=n.root,now=M.time;
   const k=(t.sit?"s":"")+(t.arm||"")+(t.crawl?"c":""),dt=now-b.at,jump=$hy(root[12]-b.rx,root[14]-b.rz)>1.2||dt>.25||dt<0||t.base||b.base;

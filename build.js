@@ -109,29 +109,25 @@ P('paint(t,e,n){let i=this.g1,o=this.g2,','paint(t,e,n,R){let i=R?R[0]:this.g1,o
 P('let u=i.getImageData(0,0,yi,yi).data,','if(R)return;let u=i.getImageData(0,0,yi,yi).data,');
 P('for(;this.q.length&&(this.first||performance.now()-a<n);){let[,h,f,u]=this.q.pop()','if(!this.first&&UP.nearq&&UP.nearq(this));else for(;this.q.length&&(this.first||performance.now()-a<n);){let[,h,f,u]=this.q.pop()');
 P('(h>9||this.dirty','(h>(z.car?16:9)||this.dirty');
-P('gt.hA.value.set(t.x+9.1,t.x+22.4,','gt.hA.value.set(t.x+9.1,t.x+24.03,');
-// 1-р сургууль: src/school.js (урлагийн заал баруун барилгад, доод давхраас спорт заал руу шат)
+// 1-р сургууль: src/school.js (урлагийн заал баруун барилгад, үүдний өрөө)
 P('Qt=new ft,WC(s,t),o(1,Qt),o(1,mm)','Qt=new ft,UP.art(()=>WC(s,t)),o(1,Qt),Qt=new ft,UP.link(s,t),o(1,Qt),Qt=new ft,UP.linkOut(s,t),o(0,Qt),o(1,mm)');
 P('jn(s,["ХАЛТИРХААС","БОЛГООМЖИЛ"],"#f4f2ea","#1a1a1a",.34,.12,t.x+4.1,s.sy+F+.085,t.z+L+.01,0,{b:"#e0a800"})','UP.artText(t,[s,["ХАЛТИРХААС","БОЛГООМЖИЛ"],"#f4f2ea","#1a1a1a",.34,.12,t.x+4.1,s.sy+F+.085,t.z+L+.01,0,{b:"#e0a800"}])');
 P('jn(s,["MERRY","CHRISTMAS"],null,"#ffffff",1.75,.95,t.x-5.6,s.sy+Me+1.95,t.z-16.1,Math.PI/2,{wt:900})','UP.artText(t,[s,["MERRY","CHRISTMAS"],null,"#ffffff",1.75,.95,t.x-5.6,s.sy+Me+1.95,t.z-16.1,Math.PI/2,{wt:900}])');
 P("un(c,\"x\",Xi,-1.42,1.42,e,0,i,1),","n&&un(c,\"x\",Xi,-1.42,1.42,e,0,i,1),");
 P("Pt(Xi+.03,e,0,.06,2.35,1.15,[.93,.93,.93]),Qt.quad([Xi+.075,e+.95,.42],[Xi+.075,e+.95,-.42],[Xi+.075,e+2.2,-.42],[Xi+.075,e+2.2,.42],15,[.5,.62,.75],8),Pt(Xi+.09,e+.95,0,.03,1.25,.05,[.93,.93,.93]),Pt(Xi+.09,e+1.5,0,.03,.05,.84,[.93,.93,.93]),Pt(Xi+.09,e+.3,0,.03,.45,.8,[.86,.86,.86]),Qt.box(Xi+.06,e+2.62,.1,.05,.17,.42,{c:[.02,.6,.16],a:2}),","n&&(Pt(Xi+.03,e,0,.06,2.35,1.15,[.93,.93,.93]),Qt.quad([Xi+.075,e+.95,.42],[Xi+.075,e+.95,-.42],[Xi+.075,e+2.2,-.42],[Xi+.075,e+2.2,.42],15,[.5,.62,.75],8),Pt(Xi+.09,e+.95,0,.03,1.25,.05,[.93,.93,.93]),Pt(Xi+.09,e+1.5,0,.03,.05,.84,[.93,.93,.93]),Pt(Xi+.09,e+.3,0,.03,.45,.8,[.86,.86,.86]),Qt.box(Xi+.06,e+2.62,.1,.05,.17,.42,{c:[.02,.6,.16],a:2})),");
-P(",ho(2.28,5.92,-4.9,-1.42,o),Tr(4.1,o,-3.2,1),n)",",ho(2.28,5.92,-4.9,-1.42,o),Tr(4.1,o,-3.2,1),1)");
+P(",ho(2.28,5.92,-4.9,-1.42,o),Tr(4.1,o,-3.2,1),n)",",n&&(ho(2.28,5.92,-4.9,-1.42,o),Tr(4.1,o,-3.2,1)),n||UP.room5(e,o,i,p))");P('else Pt(2.36,e,-4.2,.05,1.7,.05,[.75,.76,.78]),Pt(5.85,e,-4.4,.05,1,.05,A("#d0a818"));','');
+P('Fn("x",2.2,Ge,-5,.08,e,i,null,h[2])','Fn("x",2.2,Ge,-5,.08,e,i,n?null:p,h[2])');P('Fn("x",6,Ge,-5,.08,e,i,f,null)','Fn("x",6,Ge,-5,.08,e,i,f,n?null:p)');P('f:"pvc",b:.1,l:[[4.1,o-.1,-3.2,1.3]]','f:n?"pvc":"bge",b:.12,l:n?[[4.1,o-.1,-3.2,1.3]]:[[4.1,o-.1,-3.1,1.25],[4.1,o-.1,-6,1.25]]');
+P('NC={pvc:','NC={bge:[[0,.13,R.plank,[1.75,1.28,.86],1.6],[.13,9,R.wall,A("#d8c9a2"),1.5]],pvc:');
+P('Io("wpn",()=>Vc())','Io("wpn",()=>UP.ww(1))');P('t==="KeyQ"&&Vc()','t==="KeyQ"&&UP.ww(2)');
 P("e.ext=[[1.8,6.6,-22.3,-7.99,i+Nt+.02],[-6,1.81,-17.4,-7.99,i+Me+.02],[-6,1.81,-22.3,-17.39,i+Nt+.02]],","e.ext=[[-26.5,-22.4,-1.6,1.6,i+.02]],e.R2=Math.max(e.R2,750),");
 P(",s.plat({x:t.x+4.05,z:t.z-6.6,r:0,hx:1.2,hz:1.5,hi:1,f:(p,x)=>{let m=x-6.6;return Math.abs(p)>1.15||m<-8.05||m>-5.25?-1e9:i+.02+Nt*It((-5.3-m)/2.6,0,1)}}),s.plat({x:t.x+1.2,z:t.z-16.05,r:0,hx:.8,hz:.8,hi:1,f:(p,x)=>{let m=p+1.2;return Math.abs(x)>.76||m<.5||m>1.86?-1e9:i+Me+.02+(Nt-Me)*It((m-.55)/1.2,0,1)}});",";");
 P("[-2,-12,Me+.02],[4.2,-14.5,Nt+.02],[-2,-20.4,Nt+.02],","[...UP.artXZ(-2,-12),Me+.02],[...UP.artXZ(4.2,-14.5),Nt+.02],[...UP.artXZ(-2,-20.4),Nt+.02],");
 P("d(-5.2,-8.9,Me,\"school\"),d(-2,-21.5,Nt,\"mil\"),d(2.7,-21.5,Nt,\"medic\")","d(...UP.artXZ(-5.2,-8.9),Me,\"school\",1.57),d(...UP.artXZ(-2,-21.5),Nt,\"mil\",1.57),d(...UP.artXZ(2.7,-21.5),Nt,\"medic\",1.57)");
 P("x>-6&&x<1.9&&m>-22.3&&m<-8?\"Урлагийн заал\":x>1.9&&x<6.6&&m>-22.3&&m<-5?\"Урлагийн заалны хонгил\"","p.y>i-.5&&x>-40.8&&x<-26&&m>-10.1&&m<-2.2?\"Урлагийн заал\":p.y>i-.5&&x>-40.8&&x<-22.5&&m>-2.3&&m<2.2?\"Урлагийн заалны хонгил\"");
 P("Ue(4.05,-7.86,1.2,a+.02,lo,r)","Ue(4.05,-7.86,1.2,a+.02,-.6,r)");
-P("hm=(s,t)=>s>9.15&&","hm=(s,t)=>s>22.3&&s<22.6&&t>-6.25&&t<-4.95||s>9.15&&");
-P("un(e,\"x\",Cn,Ge,-1.72,_t,0,i,-1)","un(e,\"x\",Cn,Ge,-6.2,_t,0,i,-1),un(e,\"x\",Cn,-5,-1.72,_t,0,i,-1),un(e,\"x\",Cn,-6.2,-5,_t,2.1,i,-1)");
-P("Ue(Cn+.14,-3,.14,5,_t-.4,-.13)","Ue(Cn+.14,-7.1,.14,.9,_t-.4,-.13),Ue(Cn+.14,-1.5,.14,3.5,_t-.4,-.13)");
 P("for(let i of[-5.3,0,5.3]){td(s,i,t/2);for(let o of[-1,1])s.box(i+o*1.14,","for(let i of[-5.3,0,5.3]){td(s,i,t/2,i?[.85,4.35]:[4.35]);for(let o of[-1,1])s.box(i+o*(i?1.14:1.95),");
 P(":e.quad([-n/2,D,O],[-n/2,D,Y],[-n/2,G,Y],[-n/2,G,O],E,f))",":t.own&&D<1&&Math.abs(O+Y)<.1||e.quad([-n/2,D,O],[-n/2,D,Y],[-n/2,G,Y],[-n/2,G,O],E,f))");
 P("let N=r+1;P(-n/2+c/2,0,c/2+.02,i/2,-.6,N),","let N=r+1;for(let O of[-1,1])P(-n/2+c/2,O*(i/4+.7),c/2+.02,i/4-.7,-.6,N);P(-n/2+c/2,0,c/2+.02,1.4,3.4,N),");
-P("j4(e,n,i,c,p,C,.6,0)","UP.gymBld(w),j4(e,n,i,c,p,UP.gymC(C),.6,0)");
-P("for(let D of[-9,-5,-1,3])","for(let D of[-9,-1,3])");
-P("Gt(s,e,t.x,u,t.z,h)","UP.gymCut(e),Gt(s,e,t.x,u,t.z,h)");
 P("r:0,hx:x,hz:m,y:l,h:5.6,door:[d,m]","r:h&&!t.id?Math.PI:0,hx:x,hz:m,y:l,h:5.6,door:[h&&!t.id?-d:d,m]");
 P("else if(h){for(let U=0;U<3;U++)","else if(h&&!t.id&&S>0&&E===T-1);else if(h){for(let U=0;U<3;U++)");
 P("v(P-S*g/2,0,g/2,m,-3,a)","h&&!t.id&&S>0?UP.hallCol(v,x,g,m):v(P-S*g/2,0,g/2,m,-3,a)");
@@ -141,7 +137,31 @@ P("K1(s,\"СПОРТ ЗААЛ\",\"#2f6ea8\",","K1(s,h&&!t.id&&S>0?\"УРЛАГИ
 P("yl(s,e,t.x,l,t.z);for(let S of[-1,1])hl(","h&&!t.id&&UP.hallCut(e,x,m,g),yl(s,e,t.x,l,t.z);for(let S of h&&!t.id?[-1]:[-1,1])hl(");
 P("n:\"Спорт заал\",mn:\"СПОРТ ЗААЛ\"","n:\"Урлагийн заал\",mn:\"УРЛАГИЙН ЗААЛ\"");
 P("n:\"Зүүн спорт заал\",mn:\"ЗҮҮН ЗААЛ\"","n:\"Спорт заал\",mn:\"СПОРТ ЗААЛ\"");
-P('CR().catch(',fs.readFileSync('src/vehicles.js','utf8')+'\n'+fs.readFileSync('src/world-ui.js','utf8')+'\n'+fs.readFileSync('src/gait.js','utf8')+'\n'+fs.readFileSync('src/school.js','utf8')+'\n'+fs.readFileSync('src/perf.js','utf8')+'\nCR().catch(');
+// дүр, гар, жолоо, хаалга: src/gear.js
+P('function Kv(s){let t=new ft,','function Kv(s){let G5=UP.kv&&UP.kv(s);if(G5)return G5;let t=new ft,');P('M.vmA=new B.Mesh(rg(),o),M.vm.add(M.vmA)','UP.fpv(o)');
+P('e.push(et,Q+.42,ot-.13,-1.12,0,0);','UP.i5=e.i.length,e.push(et,Q+.42,ot-.13,-1.12,0,0);');P('e.pop(),e.box(0,T(k)-.1,k+.02,.2,.05,.015','e.pop(),UP.swCut(e,s,UP.i5,et,Q+.42,ot-.13),e.box(0,T(k)-.1,k+.02,.2,.05,.015');
+P('arm:e?i.bike?"hold":"rest":"drive"','sw:e||i.bike||!i.st?0:UP.swAt(t,o),arm:e?i.bike?"hold":"rest":"drive"');P('s.gd&&Uz(t,s,e),S&&','s.sw&&UP.hold5(t,s,e,!!s.gd),s.gd&&Uz(t,s,e),S&&');
+// тэнгэр: улаан ягаан жаргалт, зөөлөн үүлний сүүдэр, гялбаа зөвхөн цэлмэг өдөр
+P('smoothstep(.485,.60,a)','smoothstep(.36,.74,a)');P('.lerp(g.setRGB(.95,.5,.24),x*(1-v*.8)*.62)','.lerp(g.setRGB(1.02,.33,.30),x*(1-v*.55)*.86)');P('.lerp(g.setRGB(1,.56,.27),x)','.lerp(g.setRGB(1,.42,.24),x)');
+P('gt.sc.value.copy(this.u.sc.value).multiplyScalar(1-v*.9)','this.u.top.value.lerp(g.setRGB(.40,.17,.42),x*(1-v*.6)*.62),gt.skT.value.copy(this.u.top.value),gt.sc.value.copy(this.u.sc.value).multiplyScalar((1-v*.9)*(UP.sun5=Yt((.52-v)*5)*(1-gt.rain.value)*(1-Yt(gt.snow.value*3))*(1-l)))');
+P('*.72*(1-l),gt.dust','*.60*(1-l),gt.dust');
+// 5 vs 5: src/match.js
+P('a:oR(this.h.npc())}','a:oR(this.h.npc()),m:UP.mOut&&UP.mOut()}');P('i.q=Array.isArray(e.q)','UP.mIn&&UP.mIn(i,e.m),i.q=Array.isArray(e.q)');P('event(t,e,n){','event(t,e,n){if(UP.mEv&&UP.mEv(t,e,n))return;');
+P('s.hp&&Dz(t,s,e,!!s.gd),','s.fo&&(D==="low"||D==="aim")&&!s.reload&&!C&&!S&&UP.hold(t,s,e),s.hp&&Dz(t,s,e,!!s.gd),');P('reload:l.fl&8?.5:0,throw:m.thr,tw:0}','reload:l.fl&8?.5:0,throw:m.thr,tw:g&&UP.fore[l.w]?-.42:0,look:g&&UP.fore[l.w]?.4:0,fo:UP.fore[l.w]}');P('T=M.zom.pick(','T=UP.pick(');P('function vI(s){','function vI(s){if(UP.m5.on)return UP.m5.down(s);');
+P('if(l.dead&&e(l.x,l.z,2.2))return{','if(l.dead&&e(l.x,l.z,2.2)&&UP.m5.can(l))return{');P('M.net.emit(l.i,"r"),Et.heal(),ne("Босголоо")','if(UP.m5.on)return UP.m5.revive(l);M.net.emit(l.i,"r"),Et.heal(),ne("Босголоо")');
+P('if(M.rig.g.visible=!!i,','if(i=i&&!UP.m5.ghost(),M.rig.g.visible=!!i,');P('d=u<330;','d=u<330&&UP.m5.show(l);');P('let x=e.state==="play"&&','let x=UP.m5.tag(l)&&e.state==="play"&&');
+P('p.style.color=l.dead?"#ff8a70":Xa[l.col]','p.style.color=l.dead?"#ff8a70":UP.m5.col(l)');P('m=A(Xa[l.col])','m=A(UP.m5.col(l))');P('l.rig=new Cs(e.sc,e.atlas,["me","und"','l.rig=UP.crg(e.sc,e.atlas,["me","und"');
+P('this.tid.has(e)&&this.voice.play(e,n)','this.tid.has(e)&&UP.m5.hear(this.tid.get(e))&&this.voice.play(e,n)');
+P('for(let h of M.net.P.values())r(h,Xa[h.col])','for(let h of M.net.P.values())UP.m5.tag(h)&&r(h,UP.m5.col(h))');P('for(let a of M.net.P.values())o(a.x,a.z,a.name,Xa[a.col],13)','{UP.mMap(n,i,e);for(let a of M.net.P.values())UP.m5.tag(a)&&o(a.x,a.z,a.name,UP.m5.col(a),13)}');
+P('if(r(M.wp,"#fff"),_e())','if(UP.mMap(s,i,1),r(M.wp,"#fff"),_e())');
+P('if(z.dead||M.state==="title")return;let{x:s','if(z.dead||M.state==="title"||UP.m5.on||UP.m5.want)return;let{x:s');
+P('for(let g of M.zom.l){if(g.die)continue;let b=g.x-e.x','for(let g of UP.tgts(M.zom.l)){if(g.die)continue;let b=g.x-e.x');P('for(let e of M.zom.l){if(e.die)continue;let n=e.x-z.x','for(let e of UP.tgts(M.zom.l)){if(e.die)continue;let n=e.x-z.x');
+P('dmg(t,e,n,i,o,r){if(t.die)return;','dmg(t,e,n,i,o,r){if(t.pvp)return UP.hitP(t.pvp,e,n,r);if(t.die)return;');P('for(let a of M.zom.l)!a.die&&$hy(a.x-n.x,a.z-n.z)<.7','for(let a of UP.tgts(M.zom.l))!a.die&&$hy(a.x-n.x,a.z-n.z)<.7');
+P('t:7,net:1})','t:7,net:t.i})');
+P('zo=["axe","bat","pistol","shotgun","ak","rifle","molotov"]','zo=["axe","bat","pistol","shotgun","ak","rifle","molotov","m4","smg","lmg"]');
+P('molotov:{n:"Молотов",i:"fire",thr:1,rate:.9,am:"molotov"}}','molotov:{n:"Молотов",i:"fire",thr:1,rate:.9,am:"molotov"},m4:{n:"Карбин",i:"gun",dmg:32,rate:.085,mag:30,am:"a762",auto:1,sp:.011,rec:.0105,r:260,rl:1.8,nz:105,len:.66},smg:{n:"Автомат гар буу",i:"gun",dmg:23,rate:.068,mag:32,am:"a9",auto:1,sp:.02,rec:.008,r:95,rl:1.6,nz:75,len:.42},lmg:{n:"Пулемёт",i:"gun",dmg:33,rate:.09,mag:75,am:"a762",auto:1,sp:.022,rec:.013,r:240,rl:3.4,nz:120,len:.78}}');
+P('function og(s){','function og(s){const G5=UP.gun&&UP.gun(s);if(G5)return G5;');
+P('CR().catch(',fs.readFileSync('src/vehicles.js','utf8')+'\n'+fs.readFileSync('src/world-ui.js','utf8')+'\n'+fs.readFileSync('src/gait.js','utf8')+'\n'+fs.readFileSync('src/school.js','utf8')+'\n'+fs.readFileSync('src/perf.js','utf8')+'\n'+fs.readFileSync('src/guns.js','utf8')+'\n'+fs.readFileSync('src/gear.js','utf8')+'\n'+fs.readFileSync('src/places.js','utf8')+'\n'+fs.readFileSync('src/hud.js','utf8')+'\n'+fs.readFileSync('src/match.js','utf8')+'\nCR().catch(');
 if(process.env.DBG)js=js.replace('CR().catch(','M.UP=UP;CR().catch(');
 const H=(a,b)=>{const c=html.split(a).length-1;if(c!==1){bad=1;console.log('HTML',c,a)}else html=html.split(a).join(b)};
 const a=html.indexOf('<script>')+8,b=html.indexOf('</script>',a);
