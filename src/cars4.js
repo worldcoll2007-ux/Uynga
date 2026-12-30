@@ -338,6 +338,7 @@ void skin(inout vec3 c){fM=0.;fG=0.;fF=.05;fE=vec3(0.);float P=vX.x,T=vTi;vec3 p
   const F=f.build(),wF=wheel(c,0),wR=wheel(c,1);UP.ms4=(UP.ms4||0)+performance.now()-t5;return M4[k]={body:b.build(),glass:gl.build(),wheel:wF,wF,wR,cF:caliper(c,0),cR:caliper(c,1),far:F,far2:F4(F,.30),x4:1}};
  UP.m4=model4;
  /* built one by one while the title screen is up, so that nothing stops the game later */
+ UP.pre4=()=>{const k=Object.keys(C4).find(k=>!M4[k]);if(!k)return 0;try{model4(k);livery(k)}catch(e){console.warn(e)}return 1};
  const pre=()=>{const k=Object.keys(C4).find(k=>!M4[k]);if(!k)return;if(M.state==="title"&&!document.hidden)try{model4(k);livery(k)}catch(e){console.warn(e);return}else if(M.state!=="title")return;setTimeout(pre,500)};setTimeout(pre,2500);
 
 /* ---------- per car: wheels, brakes, LED light on the ground ---------- */

@@ -27,7 +27,8 @@
   for(const b of[...W.bots])see.has(b.n)||drop(b);W.from=p};
  const follow=(b,s)=>{const p=W.from,v=b.v,r=p&&b.K.at(p.t,s);if(!r)return;v.x=r.x;v.z=r.z;v.yaw=r.yaw;v.vx=r.vx;v.vz=r.vz;v.wr=-r.wr;const a=v.settle(),c=b.K.ex(0),l=Math.min(1,s*13),h=c>.18;v.y=a.y+c;v.gy=a.y;v.pitch+=((h?b.K.ex(1):a.p)-v.pitch)*l;v.roll+=((h?b.K.ex(2):a.r)-v.roll)*l;v.st=b.K.ex(3);v.ar+=(It(-v.speed*r.wr*.0098*v.V.h/1.6,-.1,.1)-v.ar)*Math.min(1,s*6);v.spin+=v.vf/v.V.r*s;v.place()};
  /* жолооч ботын бие, эзэн биш бол машиныг нь дагуулах */
- W.tick=s=>{for(const b of W.bots){const v=b.v;v.rem="~b";b.K&&follow(b,s);const d=$hy(v.x-he.position.x,v.z-he.position.z),on=!!(d<42&&v.g&&v.near.visible);if(on&&!b.rig){const k=Xv.me;Xv.me=[];try{b.rig=new Cs(In,M.atlas,LK[b.n%5],[.42,.44,.50])}finally{Xv.me=k}}if(b.rig){b.rig.g.visible=on;if(on){v.g.updateMatrixWorld(!0);Ha(b.rig,v,0,{t:M.time+b.n*3,look:0})}}}};
+ /* тоолж байх хооронд дутуу загваруудыг бэлдэнэ: тоглоомын дундуур зогсохгүй */
+ let wm=0;W.tick=s=>{if(G.k&&G.ph===1&&(wm-=s)<0){wm=.45;UP.pre4()}for(const b of W.bots){const v=b.v;v.rem="~b";b.K&&follow(b,s);const d=$hy(v.x-he.position.x,v.z-he.position.z),on=!!(d<42&&v.g&&v.near.visible);if(on&&!b.rig){const k=Xv.me;Xv.me=[];try{b.rig=new Cs(In,M.atlas,LK[b.n%5],[.42,.44,.50])}finally{Xv.me=k}}if(b.rig){b.rig.g.visible=on;if(on){v.g.updateMatrixWorld(!0);Ha(b.rig,v,0,{t:M.time+b.n*3,look:0})}}}};
 
  /* ---------- тоглоомын машин эвдэрдэггүй, цохилтын чимээ нь зайнаас хамаарна ---------- */
  {const c5=UP.crash,h5=UP.hit;UP.crash=(v,t,e)=>{v.gs||c5(v,t,e)};UP.hit=(v,...a)=>{v.gs||h5(v,...a)};
