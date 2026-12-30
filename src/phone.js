@@ -2,7 +2,7 @@
    Дуудлага дохио: pr дуудах, pa авах, pe таслах, pb завгүй. Мессеж: pm бичвэр, pi зургийн хэсэг, pq дутуу хэсгээ гуйх. ===== */
 {
  const N=()=>M.net,on=()=>!!(N()&&N().on),E=UP.LF,cl=It,G=UP.gm,esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])),now=()=>performance.now(),L8=(s,f)=>setTimeout(f,s);
- const F=UP.FN={o:0,app:"home",a:null,c:null,un:new Map,th:new Map,nm:new Map,ph:[],cam:0,z:1,bz:0,im:new Map},P=id=>on()?N().P.get(id):null,nm=id=>{const p=P(id);if(p)F.nm.set(id,p.name);return F.nm.get(id)||"Найз"},hue=id=>{const p=P(id);return p?Xa[(p.col||0)%Xa.length]:"#7a8290"},emit=(id,e,...a)=>on()&&N().emit(id,e,...a);
+ const SI5=Math.sin,CO5=Math.cos; const F=UP.FN={o:0,app:"home",a:null,c:null,un:new Map,th:new Map,nm:new Map,ph:[],cam:0,z:1,bz:0,im:new Map},P=id=>on()?N().P.get(id):null,nm=id=>{const p=P(id);if(p)F.nm.set(id,p.name);return F.nm.get(id)||"Найз"},hue=id=>{const p=P(id);return p?Xa[(p.col||0)%Xa.length]:"#7a8290"},emit=(id,e,...a)=>on()&&N().emit(id,e,...a);
  const people=()=>on()?[...N().P.values()].filter(p=>!p.bot&&p.name):[];
 
  /* ---------- дүрс ---------- */
@@ -111,7 +111,7 @@
  /* ---------- кадр бүр: гартаа барих, камерын байрлал ---------- */
  const t0=UP.tick;UP.tick=s=>{t0(s);if(F.cam&&!can())cam(0);if(F.o&&z.dead)open(!1);const c=F.c;E.ph(F.cam===2?"ps":F.cam===1&&!z.car?"pb":F.o?"ph":c&&c.st!=="in"?"pe":"");if(F.cam===2){E.sa[0]=cl(.30+Ze(y0,M.yaw)*.8,-.55,.85);E.sa[1]=cl(.34-(M.pt-p0)*.8,-.20,.95)}};
  {const g0=UP.gPre;UP.gPre=s=>{if(F.cam===2&&!z.car){const k=Ct.k;if(k.KeyW||k.KeyS||k.KeyA||k.KeyD){cam(0);return g0(s)}const r=g0(s);z.vx=z.vz=0;z.mv=0;Ct.fire=0;return 1}if(F.cam){Ct.fire=0;Ct.aim=0}return g0(s)};
-  const c0=UP.cam;UP.cam=(s,i)=>{c0(s,i);if(!F.cam)return;if(F.cam===2){if(!E.pc||!E.ey||E.it!=="ps")return;const a=E.pc,b=E.ey,q=F.cp||(F.cp=[a[0],a[1],a[2],b[0],b[1],b[2]]),k=1-Math.exp(-s*16);for(let j=0;j<3;j++){q[j]+=(a[j]-q[j])*k;q[3+j]+=(b[j]-q[3+j])*k}const dx=q[3]-q[0],dy=q[4]-q[1],dz=q[5]-q[2],l=Math.hypot(dx,dy,dz)||1;he.position.set(q[0]+dx/l*.005,q[1]+.02,q[2]+dz/l*.005);he.up.set(0,1,0);he.lookAt(q[3],q[4]-.045,q[5]);he.fov=78}
+  const c0=UP.cam;UP.cam=(s,i)=>{c0(s,i);if(!F.cam)return;if(F.cam===2){if(!E.pc||!E.ey||E.it!=="ps")return;const a=E.pc,b=E.ey,q=F.cp||(F.cp=[a[0],a[1],a[2],b[0],b[1],b[2]]),k=1-Math.exp(-s*16);for(let j=0;j<3;j++){q[j]+=(a[j]-q[j])*k;q[3+j]+=(b[j]-q[3+j])*k}const dx=q[3]-q[0],dy=q[4]-q[1],dz=q[5]-q[2],l=Math.hypot(dx,dy,dz)||1;{/* шуу камерт тулахгүйн тулд бага зэрэг хажуугаас авна */const w=z.yaw,k=.075;he.position.set(q[0]+CO5(w)*k,q[1]+.035,q[2]-SI5(w)*k)}he.up.set(0,1,0);he.lookAt(q[3],q[4]-.045,q[5]);he.fov=78}
    else{if(!i){const cr=z.cr||0;he.position.set(z.x+Math.sin(M.yaw)*.45,z.y+1.62-cr*.62,z.z+Math.cos(M.yaw)*.45)}he.fov=60/F.z}he.updateProjectionMatrix()}}
  {const f0=UP.lfp;UP.lfp=()=>F.cam===1&&!z.car?0:f0()}
 

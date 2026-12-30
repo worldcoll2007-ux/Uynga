@@ -402,5 +402,6 @@ body.pc #dnos,body.pc #dled{display:none!important}#n4{position:absolute;left:50
  {const st=document.createElement("style");st.textContent=`.sw.s4{display:flex;flex-direction:column;align-items:flex-start;gap:6px;max-width:calc(100% - 16px)}.sw.s4 span{display:flex;gap:4px}.sw.s4 span button{all:unset;cursor:pointer;padding:5px 11px;border-radius:9px;background:rgba(7,19,22,.68);font-weight:700;font-size:13px}.sw.s4 span button.on{background:var(--ochre);color:#1a1206}.sw.s4 p{display:flex;flex-wrap:wrap;gap:5px;margin:0}.sw.s4 label{width:26px;height:26px;border-radius:50%;overflow:hidden;position:relative;background:conic-gradient(red,#ff0,#0f0,#0ff,#00f,#f0f,red);border:2px solid rgba(255,255,255,.7)}.gv:has(.s4) #gimg{transform:translate(17%,-3%) scale(1.16)}.sw.s4 input{position:absolute;inset:-8px;width:60px;height:60px;opacity:0;cursor:pointer}`;document.head.append(st)}
 
  /* ---------- parked on the main square, facing whoever walks out ---------- */
- UP.spots4=L=>{if(L.some(t=>C4[t.k]))return;[["sp1",9.4,-3.6,.52],["sp2",14.2,-4.8,.36],["sp3",19.2,-4.8,.14],["sp4",24.0,-3.8,-.10]].forEach(([k,x,q,r])=>L.push({x,z:q,r,k,fix:1}))};
+ /* талбай дээр зогсдог байсан дөрвөн машиныг авсан: хүссэнээ тоглогч өөрөө гаргана */
+ UP.spots4=()=>{};
 }

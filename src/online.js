@@ -31,7 +31,10 @@
  const ev0=UP.mEv;UP.mEv=(p,e,n)=>{if(e!=="rm")return ev0?ev0(p,e,n):0;const v=find(te(n[0],0,1e8)|0);v&&(v.rem||[...N().P.values()].some(q=>q!==p&&q.vid===v.id)||drop(v.id));return 1};
 
  /* ---------- cars of the party games: made for one round, gone when it is over ---------- */
- UP.carNew=(k,c=0,t=0)=>build(number(k,c,t));
+ UP.carNew=(k,c=0,t=0)=>build(number(k,c,t));UP.callNew=(k,c,t)=>{room();return build(number(k,c||0,wr[k].x4?0:t||0))};
+ /* ганцаараа тоглохдоо гаргасан машинууд хадгалалтад үлдэнэ */
+ UP.cvOut=()=>on()||!M.free?void 0:called().filter(v=>v.y!==null&&!v.dead).slice(-14).map(v=>[...v.ser(),$m.indexOf(v.col),v.trim|0]);
+ UP.cvIn=l=>{if(on()||!M.free||!Array.isArray(l))return;for(const a of l.slice(0,14)){if(!Array.isArray(a)||find(a[0]))continue;const v=build(a[0]);if(!v)continue;[v.x,v.z,v.yaw]=[+a[1]||0,+a[2]||0,+a[3]||0];v.hp=Math.max(20,+a[4]||v.V.hp);v.fuel=te(+a[5]||0,0,v.V.tank);!v.V.x4&&$m[a[7]]&&(v.col=$m[a[7]]);v.trim=a[8]|0;v.parked=1}};
  UP.carDel=(id,say)=>{const v=find(id);if(!v||!v.cld)return;if(v===z.car)c00(1);gone.add(id);v.unmesh(In);const i=M.vehs.indexOf(v);i>=0&&M.vehs.splice(i,1);const n=N();if(n){n.tc.delete(id);n.lc===v&&(n.lc=null);say&&on()&&n.emit("*","rm",id)}};
 
  /* ---------- the garage's button while online ---------- */
