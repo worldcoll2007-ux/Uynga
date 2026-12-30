@@ -14,12 +14,12 @@
   /* шилжилт: хуучин поз ба шинэ позын зөрүүг алгуур арилгана */
   blend(T=.2){this.sw=1;this.oT=T}
   /* үйлдэл. o: m толь, sp хурд, w1 төгсөх (te мөчийн) чиг, to [x,z] te мөчид очих цэг, te, jh нэмэлт өндөр, bl холилт, on {мөч:функц}, end, at эхлэх мөч, keep биеийн чиг хэвээр */
-  play(k,o={}){const c=C(k),e=c.m.ev||{};const a=this.act={k,c,t:o.at||0,sp:1,m:0,jh:0,on:{},e,...o};a.te=o.te??e.rel??e.hit??c.T;path(c,a.t,O1);const Y0=O1[2],sg=a.m?-1:1;path(c,a.te,O2);const dY=(O2[2]-Y0)*sg,now=this.w;a.yk=o.yk??1;if(o.w1!==void 0){const need=wr(o.w1-now);a.yk=o.yk??(ab(dY)>.12?cl(need/dY,0,1):1);const w0=o.w1-dY*a.yk;this.wo=wr(this.w+this.wo-w0);this.w=wr(w0)}a.Y=Y0;
+  play(k,o={}){this.an=((this.an||0)+1)%1e4;const c=C(k),e=c.m.ev||{};const a=this.act={k,c,t:o.at||0,sp:1,m:0,jh:0,on:{},e,...o};a.te=o.te??e.rel??e.hit??c.T;path(c,a.t,O1);const Y0=O1[2],sg=a.m?-1:1;path(c,a.te,O2);const dY=(O2[2]-Y0)*sg,now=this.w;a.yk=o.yk??1;if(o.w1!==void 0){const need=wr(o.w1-now);a.yk=o.yk??(ab(dY)>.12?cl(need/dY,0,1):1);const w0=o.w1-dY*a.yk;this.wo=wr(this.w+this.wo-w0);this.w=wr(w0)}a.Y=Y0;
    /* замыг зорилтот цэгт хүргэх нэмэлт хурд */a.ex=a.ez=0;if(o.to){let x=0,z=0,w=this.w,px=O1[0],pz=O1[1],py=O1[2];path(c,a.t,O1);px=O1[0];pz=O1[1];py=O1[2];const n=24;for(let i=1;i<=n;i++){path(c,a.t+(a.te-a.t)*i/n,O2);const d=this.lstep(O1,O2,sg,w);x+=d[0];z+=d[1];w+=(O2[2]-O1[2])*sg*a.yk;O1[0]=O2[0];O1[1]=O2[1];O1[2]=O2[2]}a.ex=o.to[0]-this.x-x;a.ez=o.to[1]-this.z-z;const l=hy(a.ex,a.ez),q=o.lim??9;if(l>q){a.ex*=q/l;a.ez*=q/l}}
    a.t0=a.t;this.blend(o.bl??.16);return a}
   lstep(p,q,sg,w){const dx=q[0]-p[0],dz=q[1]-p[1],c=CO(p[2]),s=SI(p[2]);let lx=dx*c-dz*s,lz=dx*s+dz*c;lx*=sg;const C1=CO(w),S1=SI(w);return[(lx*C1+lz*S1)*this.s,(-lx*S1+lz*C1)*this.s]}
   /* зөвхөн цээжний үйлдэл */
-  over(k,o={}){const c=C(k);this.ov={k,c,t:o.at||0,sp:1,m:0,on:{},e:c.m.ev||{},in:.10,out:.18,mask:MASK.up,w:0,...o};return this.ov}
+  over(k,o={}){this.ow5=((this.ow5||0)+1)%1e4;const c=C(k);this.ov={k,c,t:o.at||0,sp:1,m:0,on:{},e:c.m.ev||{},in:.10,out:.18,mask:MASK.up,w:0,...o};return this.ov}
   busy(){return!!(this.act&&!this.act.free)}
 
   /* гишгэлт: хурд ба чигээр холино */
@@ -31,7 +31,8 @@
    /* хамгаалалт: гар дэлгэсэн, доогуур */if(this.st==="def"&&wI<.99){samp(C("def"),this.it*.8,T3);mix(P,T3,(1-wI)*.85,MASK.up)}}
 
   /* хөдөлгөөн: хүссэн хурд руу хурдална */
-  move(dt){const sp=hy(this.dx,this.dz),m=this.max*(this.stun>0?.35:1),k=sp>m?m/sp:1,tx=this.dx*k,tz=this.dz*k,ex=tx-this.vx,ez=tz-this.vz,l=hy(ex,ez),a=this.ac*dt*(sp<.1?1.25:1),q=l>a?a/l:1;const ax=ex*q/mx(dt,1e-3),az=ez*q/mx(dt,1e-3);this.vx+=ex*q;this.vz+=ez*q;this.x+=this.vx*dt;this.z+=this.vz*dt;this.lean[0]+=(ax-this.lean[0])*mi(1,dt*8);this.lean[1]+=(az-this.lean[1])*mi(1,dt*8);
+  move(dt){if(this.pm){/* найзын тоглогч: ирсэн хурд, чигийг дагана */const k=1-Math.exp(-dt*16),ax=(this.dx-this.vx)*k,az=(this.dz-this.vz)*k;this.vx+=ax;this.vz+=az;this.x+=this.vx*dt;this.z+=this.vz*dt;const q=mi(1,dt*8),d=mx(dt,1e-3);this.lean[0]+=(cl(ax/d,-14,14)-this.lean[0])*q;this.lean[1]+=(cl(az/d,-14,14)-this.lean[1])*q;if(this.fw!==null&&this.fw!==void 0)this.w=wr(this.w+wr(this.fw-this.w)*(1-Math.exp(-dt*15)));return}
+   const sp=hy(this.dx,this.dz),m=this.max*(this.stun>0?.35:1),k=sp>m?m/sp:1,tx=this.dx*k,tz=this.dz*k,ex=tx-this.vx,ez=tz-this.vz,l=hy(ex,ez),a=this.ac*dt*(sp<.1?1.25:1),q=l>a?a/l:1;const ax=ex*q/mx(dt,1e-3),az=ez*q/mx(dt,1e-3);this.vx+=ex*q;this.vz+=ez*q;this.x+=this.vx*dt;this.z+=this.vz*dt;this.lean[0]+=(ax-this.lean[0])*mi(1,dt*8);this.lean[1]+=(az-this.lean[1])*mi(1,dt*8);
    const v=this.sp;let t=this.fw;if(t===null||t===void 0)t=v>.5?Math.atan2(this.vx,this.vz):this.w;const d=wr(t-this.w),r=(v>3.5?8:11)*dt;this.w=wr(this.w+cl(d*mi(1,dt*12),-r,r))}
 
   step(dt){this.stun>0&&(this.stun-=dt);const P=this.P,raw=this.raw,a=this.act;if(a){const c=a.c,t0=a.t;a.t=mi(c.T,a.t+dt*a.sp);path(c,t0,O1);path(c,a.t,O2);const sg=a.m?-1:1,d=this.lstep(O1,O2,sg,this.w);let ex=0,ez=0;if((a.ex||a.ez)&&t0<a.te){const T=a.te-a.t0,f=t=>ss(0,1,(t-a.t0)/T),k=f(mi(a.te,a.t))-f(t0);ex=a.ex*k;ez=a.ez*k}
