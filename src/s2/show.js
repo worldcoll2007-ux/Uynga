@@ -9,15 +9,15 @@
   /* дахин үзүүлэлт: сүүлийн s секундыг удаашруулж */
   replay(s,o){const n=mi(this.buf.length,Math.round(s*30));if(n<20)return;this.rep={i0:this.bi-n,n,t:0,sp:.42,...o};this.ui&&this.ui.show(0)}
   play(dt){const r=this.rep;r.t+=dt*30*(r.t>r.n*.35&&r.t<r.n*.8?r.sp*.75:r.sp);const N=this.buf.length,k=mi(r.t,r.n-1.01),i=Math.floor(k),w=k-i,a=this.buf[(r.i0+i)%N],b=this.buf[(r.i0+i+1)%N],T=this.crew.a,W=S2.W*4;for(let p=0;p<this.G.P.length;p++){const o=this.G.P[p].row*W,q=p*FR;for(let e=0;e<FR;e++)T[o+e]=a.m[q+e]*(1-w)+b.m[q+e]*w}const B1=this.A.ball,l=j=>a.b[j]*(1-w)+b.b[j]*w;B1.position.set(l(0),l(1),l(2));this.A.bs.position.copy(B1.position);B1.quaternion.set(b.b[3],b.b[4],b.b[5],b.b[6]);if(this.A.hp)this.A.hp.forEach((h,j)=>{h.uN.value.x=a.nt[j]*(1-w)+b.nt[j]*w});
-   const c=this.A.cam,e=r.e,u=r.t/r.n,sd=r.side;c.position.set(sd*(3.6-.9*u),1.15+.9*u,e*(8.4+1.5*u));c.up.set(0,1,0);c.lookAt(B1.position.x*.55,1.6+.45*(B1.position.y-1.2),e*11.6*.55+B1.position.z*.45);c.fov=34;c.aspect=this.A.asp;c.updateProjectionMatrix();this.A.foc.set(0,0,e*11);if(r.t>=r.n-1.2)this.stop()}
+   const c=this.A.cam,e=r.e,u=r.t/r.n,sd=r.side;c.up.set(0,1,0);if(r.vb){const o=r.vb.row*W,x=T[o+3],z=T[o+11];this.vx5=this.vx5===void 0||r.t<1?x:this.vx5+(x-this.vx5)*.08;c.position.set(this.vx5+sd*(3.4-u),1.9+.7*u,e*(-1.6+3.2*u)*1.0+z*.55);c.lookAt(this.vx5*.7+B1.position.x*.3,2.0+.2*(B1.position.y-2),B1.position.z*.35);c.fov=44}else{c.position.set(sd*(3.6-.9*u),1.15+.9*u,e*(8.4+1.5*u));c.lookAt(B1.position.x*.55,1.6+.45*(B1.position.y-1.2),e*11.6*.55+B1.position.z*.45);c.fov=34}c.aspect=this.A.asp;c.updateProjectionMatrix();this.A.foc.set(0,0,r.vb?0:e*11);if(r.t>=r.n-1.2)this.stop()}
   stop(){if(!this.rep)return;this.rep=null;this.ui&&this.ui.show(1);this.cam.first=1;if(this.A.hp)for(const h of this.A.hp)h.uN.value.x=9}
   /* нэг кадр */
   frame(dt,inp,w,h,out){this.sim(dt,inp);this.draw(w,h,out)}
-  sim(dt,inp){const{G,A,ui}=this;this.t+=dt;this.dt=dt;A.asp=innerWidth/innerHeight;const rp=this.rep;if(rp){if(inp&&(inp.sD||inp.pD||inp.mD)&&rp.t>8)this.stop();else this.play(dt)}
+  sim(dt,inp){const{G,A,ui}=this;this.t+=dt;this.dt=(this.dt||0)+dt;A.asp=innerWidth/innerHeight;const rp=this.rep;if(rp){if(inp&&(inp.sD||inp.pD||inp.mD)&&rp.t>8)this.stop();else this.play(dt)}
    if(!this.rep){if(this.hold){G.idle0?G.idle0(dt):G.step(0)}else{let left=mi(dt,.1);while(left>1e-5){const d=mi(left,1/40);G.step(d,this.inp(inp));left-=d;if(inp)inp.sD=inp.sU=inp.pD=inp.pU=inp.mD=inp.e=0}this.rec(dt)}
     if(this.intro>0){this.intro-=dt;this.fly(1-this.intro/this.iT)}else G.camera(this.cam,dt)}
    if(ui)ui.tick(dt);A.step(this.rep?dt*.4:dt)}
-  draw(w,h,out){const{G,A,ui,crew}=this,dt=this.dt;
+  draw(w,h,out){const{G,A,ui,crew}=this,dt=this.dt||0;this.dt=0;
    /* тэмдэг */const cm=A.cam;A.blob.n=A.ring.n=0;cm.updateMatrixWorld();for(const a of G.P){const X=a.b.X,s=a.s;if(this.rep)break;for(const j of[15,19]){const H=mx(0,X[j*3+1]-.09*s);A.put(A.blob,X[j*3],0,X[j*3+2],a.rw,.62*Math.exp(-H*9),.11+H*.2,.20+H*.2,.001)}A.put(A.blob,X[0],0,X[2],0,.30*Math.exp(-mx(0,X[1]-1)*1.2),.62,.62,0)}
    const b=A.ball.position,H=mx(0,b.y-A.br);A.put(A.blob,b.x,0,b.z,0,.6*Math.exp(-H*1.3),A.br*1.15+H*.04,A.br*1.15+H*.04,.002);
    if(ui){ui.begin(cm);if(!this.rep)G.hud(this,ui,dt);else{ui.x.font=`900 ${ui.h>560?26:17}px ${S2.font}`}}
