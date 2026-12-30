@@ -9,6 +9,9 @@
  UP.gait=(a,limp)=>{const p=a/TAU-.375,k=1-limp*.4;g.h=rd(TB[0],p);g.u=rd(TB[1],p);g.pl=rd(TB[2],p);g.f=rd(TB[0],p+.5)*k;g.d=rd(TB[1],p+.5)*k;g.pr=rd(TB[2],p+.5);
   g.v=.852-.030*Math.cos((p-.13)*2*TAU);return g};
 
+ /* How high the hip must be so that this leg's shoe stands on the ground and not in it (c thigh, g knee, p extra toe-down). */
+ UP.sole=(c,g,p)=>{let f=(c-g)*.92+p;f=f>.75?.75+(f-.75)*.35:f<-.45?-.45:f;const t=g-c+f,s=Math.sin(t);return .425*Math.cos(c)+.405*Math.cos(c-g)+.07*Math.cos(t)+Math.max(.175*s,-.062*s)-.004};
+
  /* The near shadow map now follows every frame. Stale maps made moving cars flicker and left shadows behind the feet. */
  const ft4=new B.Mesh(new B.PlaneGeometry(1,1).rotateX(-Math.PI/2),new B.ShaderMaterial({transparent:!0,depthWrite:!1,polygonOffset:!0,polygonOffsetFactor:-3,polygonOffsetUnits:-6,uniforms:{k:{value:.5}},
   vertexShader:"varying vec2 v;void main(){v=uv*2.-1.;vec4 p=modelViewMatrix*vec4(position,1.);p.xyz*=.985;gl_Position=projectionMatrix*p;}",fragmentShader:"varying vec2 v;uniform float k;void main(){float r=1.-smoothstep(.1,1.,length(v));gl_FragColor=vec4(0.,0.,0.,r*r*k);}"}));

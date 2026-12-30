@@ -91,7 +91,7 @@ P('yI++%(Ke.lv>1?3:2)||(dn.shadowMap.needsUpdate=!0)','dn.shadowMap.needsUpdate=
 // гүйлт, алхалт: src/gait.js
 P('h+=p*1.1,f+=p*.72,u+=p*1.8,d+=p*1.55;','let rg=i>0&&!s.sit&&!s.crawl?UP.gait(a,c):null;if(rg){h=tt(h,rg.h,i);f=tt(f,rg.f,i);u=tt(u,rg.u,i);d=tt(d,rg.d,i)}h+=p*1.1,f+=p*.72,u+=p*1.8,d+=p*1.55;');
 P('r=.4*o+.42*i,a=s.ph||0','r=.44*o,a=s.ph||0');P('Math.max(0,Math.cos(a))*(.66*o+.85*i)','Math.max(0,Math.cos(a))*.70*o');P('Math.max(0,-Math.cos(a))*(.66*o+.85*i)','Math.max(0,-Math.cos(a))*.70*o');
-P('v=Math.max(b(h,u),b(f,d));s.sit&&','v=Math.max(b(h,u),b(f,d));rg&&(v=tt(v,rg.v,i*(1-p)));s.sit&&');
+P('v=Math.max(b(h,u),b(f,d));s.sit&&','v=Math.max(b(h,u),b(f,d));rg&&(v=tt(v,rg.v,i*(1-p)));n>.02||p>.02?v=Math.max(v,UP.sole(h,u,rg?rg.pl*i:0),UP.sole(f,d,rg?rg.pr*i:0)):0;s.sit&&');
 P('k=.42*o+.6*i,F=[-Math.sin(a)*k+E+.04,0,.1+.02*m],L=[Math.sin(a)*k+E+.04,0,-.1-.02*m],U=-.2-i*1.15-Math.max(0,Math.sin(a))*.18*o,N=-.2-i*1.15-Math.max(0,-Math.sin(a))*.18*o,','k=.40*o+.26*i,F=[Math.sin(a)*k+E+.04+i*.14,-.22*i,.1+.02*m+.04*i],L=[-Math.sin(a)*k+E+.04+i*.14,.22*i,-.1-.02*m-.04*i],U=-.2-i*1.04-Math.max(0,-Math.sin(a))*(.18*o+.08*i),N=-.2-i*1.04-Math.max(0,Math.sin(a))*(.18*o+.08*i),');
 P('it((h-u)*.92),0,0),Fi(t.ftR,t.shR,0,-qm,-.012,it((f-d)*.92),0,0)','it((h-u)*.92+(rg?rg.pl*i:0)),0,0),Fi(t.ftR,t.shR,0,-qm,-.012,it((f-d)*.92+(rg?rg.pr*i:0)),0,0)');
 js=js.split('?2.35:3.1').join('?2.62:3.1');

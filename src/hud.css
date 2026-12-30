@@ -43,3 +43,5 @@ h3 small{font-weight:400}.stat{display:flex;gap:8px;flex-wrap:wrap}.stat div{fle
 #title{background:linear-gradient(90deg,rgba(8,10,14,.74) 0,rgba(8,10,14,.42) 42%,rgba(8,10,14,0) 74%),linear-gradient(0deg,rgba(8,10,14,.66),rgba(8,10,14,0) 46%)}#title h1 span{color:var(--ochre)}.opts .seg{background:rgba(9,11,16,.55)}
 @media (prefers-reduced-motion:reduce){.ov,.ov .body,#quest,#use,.sbar i{animation:none}}
 #hud{transition:opacity .18s}body:has(#panel:not([hidden])) #hud{opacity:0}
+@media (orientation:portrait){.ov.see{background:linear-gradient(180deg,rgba(9,11,16,.90) 0,rgba(9,11,16,0) 13%),linear-gradient(0deg,rgba(9,11,16,.95) 0,rgba(9,11,16,.88) 52%,rgba(9,11,16,0) 68%)}}
+@media (max-width:480px){#panel .tabs button{padding:10px 7px;font-size:13px}#panel .tabs .cl{position:sticky;right:0;flex:none;padding:9px;background:linear-gradient(90deg,rgba(9,11,16,0),rgba(9,11,16,.92) 30%)}}
