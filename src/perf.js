@@ -31,4 +31,11 @@ onmessage=e=>{const{n,id,r}=e.data;if(N!==n){N=n;for(let i=0;i<2;i++){O[i]=new O
 
  /* Ачаалал ихсэхэд эхлээд нүдэнд бага мэдэгдэх зүйлээ хөнгөлнө */
  const r1=M.render,B0=ss?.5:1;M.render=()=>{const p=M.pr||1;UP.bp.value=p<.62||zt.q==="low"?0:p<.75?B0*.6:B0;r1()};
+
+ /* Спорт заалд цонх тунгалаг биш тул гадаа харагдахгүй: холын газар, нарны сүүдрийг дэмий зурахгүй */
+ const r2=M.render;let far=0,sx=1e9,sz=0,sn=0;
+ M.render=()=>{const c=UP.court,p=he.position,q=!!c&&Math.abs(p.x-c.x)<c.hu+.1&&Math.abs(p.z-c.z)<c.hw+.1&&p.y>c.y-.3&&p.y<c.y+6.2;
+  if(q!==far>0){q?(far=he.far,he.far=160):(he.far=far,far=0,sx=1e9);he.updateProjectionMatrix()}
+  if(q&&Math.abs(z.x-c.x)<c.hu+1&&Math.abs(z.z-c.z)<c.hw+1){if(sn>0&&Math.abs(z.x-sx)+Math.abs(z.z-sz)<6)sn--,dn.shadowMap.needsUpdate=!1;else sx=z.x,sz=z.z,sn=240}
+  r2()};
 }
