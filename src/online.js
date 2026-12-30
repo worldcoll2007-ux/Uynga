@@ -30,6 +30,10 @@
   const c=l.filter(v=>v!==z.car&&!v.rem&&!use.has(v.id)&&!(UP.tr&&UP.tr.v===v)).sort((a,b)=>b.dead-a.dead||far(b)-far(a)||a.born-b.born)[0];if(c){drop(c.id);N().emit("*","rm",c.id)}};
  const ev0=UP.mEv;UP.mEv=(p,e,n)=>{if(e!=="rm")return ev0?ev0(p,e,n):0;const v=find(te(n[0],0,1e8)|0);v&&(v.rem||[...N().P.values()].some(q=>q!==p&&q.vid===v.id)||drop(v.id));return 1};
 
+ /* ---------- cars of the party games: made for one round, gone when it is over ---------- */
+ UP.carNew=(k,c=0,t=0)=>build(number(k,c,t));
+ UP.carDel=(id,say)=>{const v=find(id);if(!v||!v.cld)return;if(v===z.car)c00(1);gone.add(id);v.unmesh(In);const i=M.vehs.indexOf(v);i>=0&&M.vehs.splice(i,1);const n=N();if(n){n.tc.delete(id);n.lc===v&&(n.lc=null);say&&on()&&n.emit("*","rm",id)}};
+
  /* ---------- the garage's button while online ---------- */
  UP.callOk=()=>on()&&!UP.m5.on;
  UP.callOn=(k,col,kit,spot)=>{if(!UP.callOk())return"no";const p=spot({V:wr[k]},34);if(!p)return"space";room();const v=build(number(k,col||0,wr[k].x4?0:kit||0)),n=N();

@@ -359,7 +359,7 @@ void skin(inout vec3 c){fM=0.;fG=0.;fF=.05;fE=vec3(0.);float P=vX.x,T=vTi;vec3 p
  const own4=v=>v===z.car&&!z.seat,press=()=>Ct.nos||Ct.k.ShiftLeft||Ct.k.KeyN;
  const drive=(v,t,e)=>{const thr=e.on?e.thr||0:0,sp=v.speed,ast=Math.abs(e.st||0);if(v.bo===void 0){v.bo=0;v.no=1;v.nx=0;v.df=0;v.spR=0}
   const rp=v.rpm||.12,want=thr>.25&&rp>.24?Math.min(1,(rp-.14)*2)*thr:0,b0=v.bo;v.bo+=(want-v.bo)*Math.min(1,t*(want>v.bo?2.2:6));if(own4(v)&&thr<.2&&(v.pt4||0)>.5&&b0>.38)UP.blow4(v,b0);v.pt4=thr;
-  const P5=own4(v)&&press(),ok=P5&&thr>.1&&!v.air&&v.hp>0&&v.fuel>0;if(ok&&!v.nl&&v.no>0){v.nx=1;v.no=Math.max(0,v.no-t/4.6);v.no<=0&&(v.nl=1)}else{v.nx=0;v.no=Math.min(1,v.no+t/14);if(v.nl&&(!P5||v.no>.3))v.nl=0}
+  const P5=v.aiN||own4(v)&&press(),ok=P5&&thr>.1&&!v.air&&v.hp>0&&v.fuel>0;if(ok&&!v.nl&&v.no>0){v.nx=1;v.no=Math.max(0,v.no-t/4.6);v.no<=0&&(v.nl=1)}else{v.nx=0;v.no=Math.min(1,v.no+t/14);if(v.nl&&(!P5||v.no>.3))v.nl=0}
   v.pm=.72+.46*v.bo+(v.nx?.95:0);v.tm=1.36+.16*v.bo+(v.nx?.42:0);
   const s=Math.sin(v.yaw),c=Math.cos(v.yaw),a=v.vx*s+v.vz*c,l=-v.vx*c+v.vz*s,an=Math.atan2(Math.abs(l),Math.max(Math.abs(a),3)),go=(e.hb&&sp>4)||(v.k==="sp4"&&thr>.8&&ast>.8&&sp>8&&sp<23)?1:0;
   v.df=ce(v.df,go?1:an>.13&&thr>.3&&ast>.15&&sp>5?.95:0,go?6:2.6,t);v.rw=.25+.12*thr*(ast>.25?1:.2);v.fg=1.06+.14*v.df;v.rg=an>.95?1.5:1.06-v.df*(.34+.14*thr);
@@ -379,7 +379,7 @@ void skin(inout vec3 c){fM=0.;fG=0.;fF=.05;fE=vec3(0.);float P=vX.x,T=vTi;vec3 p
    const g=v.gl4;if(g){const on=lv>0&&d<95&&v.near.visible;g.visible=on;if(on){g.parent||In.add(g);g.position.set(v.x,v.y,v.z);g.material.uniforms.c.value.set(u.uLed.value.x,u.uLed.value.y,u.uLed.value.z,lv*mx(.34,.62,Yt(nt*1.5))*(1-Yt((d-60)/35)));const k=v.x*7+v.z*13+v.yaw*31+(v.pave?.5:0);if(v.gx===null||Math.abs(v.gx-k)>.02){v.gx=k;lay4(v)}}}
    if(d>70)continue;if(my&&!z.seat&&ok)hm=1;
    const slip=v.rem&&!(my&&!z.seat)?v.rsl||0:v.air?0:Math.max(v.skid>.22?Math.min(1,v.skid*1.15):0,(v.ws||0)>9?Math.min(1,v.ws/26):0);
-   if(puff&&slip>.05&&(v.speed>1.5||(v.ws||0)>8))for(const x of slip>.45?[-1,1,-1,1]:[-1,1]){const p=w5(v,x*.80,.10,v.V.pos[2][2]-.12),pv=v.pave,q=slip*(pv?1:.75);M.fx.emit(p[0]+(R()-.5)*.25,p[1]+R()*.1,p[2]+(R()-.5)*.25,v.vx*.18+(R()-.5)*1.5,.5+R()*.9,v.vz*.18+(R()-.5)*1.5,.9+R()*1.2,.5,2.7+R()*1.3,pv?.86:.46,pv?.87:.39,pv?.89:.29,.46*q,-.35,1.1)}
+   if(puff&&slip>.05&&(v.speed>1.5||(v.ws||0)>8))for(const x of slip>.45?[-1,1,-1,1]:[-1,1]){const p=w5(v,x*.80,.10,v.V.pos[2][2]-.12),pv=v.pave,q=slip*(pv?1:.75)*(v.gk?.20:1);M.fx.emit(p[0]+(R()-.5)*.25,p[1]+R()*.1,p[2]+(R()-.5)*.25,v.vx*.18+(R()-.5)*1.5,.5+R()*.9,v.vz*.18+(R()-.5)*1.5,.9+R()*1.2,.5,2.7+R()*1.3,pv?.86:.46,pv?.87:.39,pv?.89:.29,.46*q,-.35,1.1)}
    const hot=v.nx||v.pop>0;if(v.fl4){v.fl4.visible=!!hot;if(hot)for(const m of v.fl4.children)m.material.uniforms.k.value.set(v.nx?1:0,(v.nx?.85+R()*.45:.35+R()*.3),R())}if(hot){v.pop=(v.pop||0)-s;if(puff)for(const[x,y,,,q]of C4[v.k].ex){const p=w5(v,x,y,q-.35),b=Math.sin(v.yaw),e=Math.cos(v.yaw),k=3+R()*3;M.fx.emit(p[0],p[1],p[2],v.vx*.94-b*k+(R()-.5),R()*.9,v.vz*.94-e*k+(R()-.5),.12+R()*.2,.05,.02,3,1.6,.6,1,3,.4,1)}}
   }
   UP.fov4=ce(UP.fov4||0,me&&me.nx?11:0,me&&me.nx?6:3,s);hum(me,hm&&M.state==="play");me&&me.nx&&(M.shake=Math.max(M.shake||0,.06));btn(me)};

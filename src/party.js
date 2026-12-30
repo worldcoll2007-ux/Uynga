@@ -28,12 +28,15 @@
  G.setPh=(ph,t)=>{if(t!==void 0)G.t=t;phase(ph)};
  G.over=w=>{if(!G.host||G.ph!==2)return;G.win=w;G.setPh(3,0)};
  G.ok=()=>(M.free||on())&&!UP.m5.on;
- const enter=k=>{G.k=G.vk=k;G.d=G.vd=DF[k];G.vid=G.id;G.ph=0;G.sc=[0,0];G.win=-1;G.an=["",0];G.at=-9;G.hs=M.time;G.kp={cur:z.cur,fp:M.fp,x:z.x,y:z.y,z:z.z,yaw:M.yaw};!G.d.car&&z.car&&c0(1);document.body.classList.add("gm","gm-"+k);mt("gmi").hidden=!0;G.d.enter&&G.d.enter();hud(1)};
+ const enter=k=>{const own=z.car&&!z.seat?z.car:null;G.k=G.vk=k;G.d=G.vd=DF[k];G.vid=G.id;G.ph=0;G.sc=[0,0];G.win=-1;G.an=["",0];G.at=-9;G.hs=M.time;G.kp={cur:z.cur,fp:M.fp,x:z.x,y:z.y,z:z.z,yaw:M.yaw,car:own};z.car&&c0(1);document.body.classList.add("gm","gm-"+k);document.body.classList.toggle("gmcar",!!G.d.car);mt("gmi").hidden=!0;G.d.enter&&G.d.enter();hud(1)};
  const teamFor=()=>{const l=G.peers(),a=l.filter(p=>p.gx.g===0).length,b=l.length-a;return a>b?1:a<b?0:hostOf()?hostOf().gx.g:0};
  G.start=(k,op)=>{if(!G.ok())return ne("Энэ тоглоомыг чөлөөт горимд, эсвэл найзуудтайгаа онлайнд тоглоно",4);if(G.k)leave();if(M.state==="pause")Wc();Et.init();G.id=1+Math.floor(Math.random()*2e9);G.host=1;G.op=clean(k,op);G.g=0;enter(k);G.setPh(1,-3.6)};
  G.join=p=>{if(!p.gx||!p.gx.h||!G.ok())return;if(G.k)leave();if(M.state==="pause")Wc();G.id=p.gx.i;G.vid=G.id;G.host=0;G.op=clean(p.gx.k,p.gx.op);const q=p.gx;G.vk=q.k;G.g=DF[q.k].teams?teamFor():0;enter(q.k);sync(q);ne(`${p.name}-тай нэгдлээ`,2.5)};
- const leave=()=>{if(!G.k)return;const d=G.d,k=G.k;d.leave&&d.leave();z.cur=G.kp.cur;M.fp=G.kp.fp;UP.cdt=0;UP.cht=0;UP.mvk=1;G.k="";G.d=null;G.id=0;G.host=0;G.vid=0;G.vk="";G.vd=null;G.ph=0;document.body.classList.remove("gm","gm-"+k);G.padOn(0);for(const i of["gmh","gmr","gmx","gmg","gms"])mt(i).hidden=!0};
+ const leave=()=>{if(!G.k)return;const d=G.d,k=G.k;d.leave&&d.leave();d.car&&home();z.cur=G.kp.cur;M.fp=G.kp.fp;UP.cdt=0;UP.cht=0;UP.mvk=1;G.k="";G.d=null;G.id=0;G.host=0;G.vid=0;G.vk="";G.vd=null;G.ph=0;document.body.classList.remove("gm","gm-"+k,"gmcar");G.padOn(0);for(const i of["gmh","gmr","gmx","gmg","gms"])mt(i).hidden=!0};
  G.leave=leave;
+ /* машинтай тоглоомын дараа байсан газартаа, өөрийн машиндаа буцна */
+ const home=()=>{const p=G.kp;z.x=p.x;z.z=p.z;z.vx=z.vz=z.vy=0;M.world.update(z.x,z.z,60,1);z.y=p.y;z.on=1;M.yaw=z.yaw=p.yaw;M.pt=-.1;UP.tr=UP.cb=null;const v=p.car;if(v&&M.vehs.includes(v)&&!v.rem&&!v.dead&&v.y!==null&&$hy(v.x-z.x,v.z-z.z)<9){v.mesh(In,M.atlas);UP.go=1;try{ap(v)}finally{UP.go=0}}};
+ {const h0=M.hurt;M.hurt=(...a)=>{if(!G.k)h0(...a)};const x0=c0;c0=s=>{if(!s&&G.k&&G.d.car)return;x0(s)}}
  G.again=()=>{G.host&&G.setPh(1,-3.6)};
  G.swap=()=>{if(!G.d||!G.d.teams||G.ph>2)return;G.g=1-G.g;Et.ui();ne(`${TN[G.g]} баг`,1.6);G.d.swap&&G.d.swap();hud(1)};
 
@@ -74,7 +77,7 @@
  /* ---------- кадр бүр ---------- */
  const pad=G.pad={a:0,b:0,j:0,a1:0,a0:0,b1:0,b0:0,j1:0,ta:0,tb:0,tj:0};let fz=0,am=0;
  /* алхахаас өмнө: буудах, онилох товчийг тоглоом өөртөө авна. 1 буцаавал энэ кадрт алхахгүй */
- UP.gPre=s=>{fz=0;if(!G.k||!G.d.pad||G.ph===3)return 0;fz=1;am=Ct.aim;const f=Ct.fire,a=f||pad.ta?1:0,b=am&&!ss||pad.tb?1:0,j=Ct.jump||pad.tj?1:0;G.fire=f;pad.a1=a&&!pad.a;pad.a0=!a&&pad.a;pad.b1=b&&!pad.b;pad.b0=!b&&pad.b;pad.j1=j&&!pad.j;pad.a=a;pad.b=b;pad.j=j;Ct.fire=0;Ct.aim=0;M.sf=0;z.st=100;z.fd=Math.max(z.fd,60);z.hp=100;if(z.cur!=="fist"){z.cur="fist";z.rl=0;z.at=0}return G.d.pre?G.d.pre(s,pad):0};
+ UP.gPre=s=>{fz=0;if(!G.k||!G.d.pad&&!G.d.car||G.ph===3)return 0;fz=1;am=Ct.aim;const f=Ct.fire,a=f||pad.ta?1:0,b=am&&!ss||pad.tb?1:0,j=Ct.jump||pad.tj?1:0;G.fire=f;pad.a1=a&&!pad.a;pad.a0=!a&&pad.a;pad.b1=b&&!pad.b;pad.b0=!b&&pad.b;pad.j1=j&&!pad.j;pad.a=a;pad.b=b;pad.j=j;Ct.fire=0;Ct.aim=0;M.sf=0;z.st=100;z.fd=Math.max(z.fd,60);z.hp=100;if(z.cur!=="fist"){z.cur="fist";z.rl=0;z.at=0}return G.d.pre?G.d.pre(s,pad):0};
  let tk=0,cd=9;
  const t0=UP.tick;UP.tick=s=>{t0(s);if(fz){Ct.fire=G.fire;Ct.aim=ss?0:am;fz=0}try{tick(s)}catch(e){G.er||(G.er=1,console.error(e))}};
  const tick=s=>{if(G.k){if(G.ph===1||G.ph===2)G.t+=s;
