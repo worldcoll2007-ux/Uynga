@@ -170,8 +170,8 @@ void face(inout vec3 c){fM=0.;fG=0.;fE=vec3(0.);float x=vK.x,X=abs(x),y=vK.y,W=u
   if(me&&UP.sig&&UP.sig<3){const a=Math.abs(me.st)>.16;a?sgT=1:sgT&&Math.abs(me.st)<.05&&me.speed>2&&(UP.sig=0,sgT=0)}else sgT=0;
   let bw=0;
   for(const v of M.vehs){if(!v.g){continue}const d=$hy(v.x-he.position.x,v.z-he.position.z);v.km&&(v.km.visible=d<UP.kd);if(d>260)continue;
-   const mine=v===me,dr=mine||v.rem||!play&&v===M.sv,ok=!v.dead&&(v.hp>0||v.rem),I=mine?v._in:null,f=v.vf;
-   const hd=ok&&(mine?!!M.hl:dr&&nt>.35)?1:0,brk=ok&&I&&!z.seat&&(I.brk>.05&&f>.25||I.hb)?1:0,rev=ok&&I&&!z.seat&&I.brk>.05&&f<=.25?1:0,sg=mine&&ok?UP.sig:0,hz=ok&&v.hp<v.V.hp*.12&&dr?3:sg;
+   const mine=v===me,net=v.rem&&!(mine&&!z.seat),dr=mine||v.rem||!play&&v===M.sv,ok=!v.dead&&(v.hp>0||v.rem),I=mine?v._in:null,f=v.vf;
+   const hd=ok&&(net?!!v.hlr:mine?!!M.hl:dr&&nt>.35)?1:0,brk=ok&&(net?v.rb:I&&!z.seat&&(I.brk>.05&&f>.25||I.hb))?1:0,rev=ok&&(net?v.rr:I&&!z.seat&&I.brk>.05&&f<=.25)?1:0,sg=!ok?0:net?v.rs|0:mine?UP.sig:0,hz=ok&&v.hp<v.V.hp*.12&&dr?3:sg;
    v.lh=ce(v.lh||0,hd,16,s);v.lb=ce(v.lb||0,brk,brk?30:14,s);v.lr=ce(v.lr||0,rev,20,s);const il=blink*(hz===1||hz===3),ir=blink*(hz===2||hz===3);
    if(v.ku){v.ku.uL.value.set(v.lh,v.lb,v.lr,v.lh);v.ku.uI.value.set(il,ir,dr&&ok?1:0)}
    if(v.V.bike&&(il||ir))for(const a of[1,-1])(a>0?il:ir)&&(flare(v,a*.205,.86,.58,1,1.9,.75,.05,.44,.5),flare(v,a*.17,.665,-1.03,-1,1.9,.75,.05,.44,.5));

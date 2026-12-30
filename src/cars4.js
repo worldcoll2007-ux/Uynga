@@ -315,7 +315,7 @@ void skin(inout vec3 c){fM=0.;fG=0.;fF=.05;fE=vec3(0.);float P=vX.x,T=vTi;vec3 p
  if(own){float y=max(p.y-.10,0.);fE+=(c*.95+.012)*uLed.rgb*uLed.a*exp(-y*9.)*(.30+.95*clamp(.45-N.y,0.,1.))*1.7*uK4.w;}else fE+=c*uLed.rgb*uLed.a*.16*uK4.w;
 }
 `};
- UP.mat4=(v,atlas)=>{const c=C4[v.k];model4(v.k);v.du||(v.du={value:0});v.dead||v.tint.value.set(opt(v.k).b);const m=ci(atlas,{tint:v.tint,side:B.DoubleSide,paint:1,dirt:v.du}),o=m.onBeforeCompile,q0=opt(v.k),u=v.k4={uLed:{value:new B.Vector4},uK4:{value:new B.Vector4},uI4:{value:new B.Vector4},uG4:{value:new B.Vector4(.12,0,0,1)},uWc:{value:new B.Color(q0.w)},uLv:{value:livery(v.k)}};
+ UP.mat4=(v,atlas)=>{const c=C4[v.k];model4(v.k);v.du||(v.du={value:0});v.dead||v.tint.value.set(ov(v).b);const m=ci(atlas,{tint:v.tint,side:B.DoubleSide,paint:1,dirt:v.du}),o=m.onBeforeCompile,q0=ov(v),u=v.k4={uLed:{value:new B.Vector4},uK4:{value:new B.Vector4},uI4:{value:new B.Vector4},uG4:{value:new B.Vector4(.12,0,0,1)},uWc:{value:new B.Color(q0.w)},uLv:{value:livery(v.k)}};
   m.onBeforeCompile=(q,r)=>{o(q,r);Object.assign(q.uniforms,u);const rp=(s,a,b)=>{if(!s.includes(a))console.warn("car4 shader",a.slice(0,60));return s.replace(a,b)};
    q.vertexShader=rp(rp(q.vertexShader,"vColor*=mix(vec3(1.),uTint,step(.5,aTint)*step(aTint,1.5));","vColor*=mix(vec3(1.),uTint,step(.9,aTint)*step(aTint,1.1));vColor*=mix(vec3(1.),uWc,step(.58,aTint)*step(aTint,.66));"),"void main() {","attribute vec4 aX;varying vec4 vX;varying vec3 vN5;uniform vec3 uWc;\nvoid main() {vX=aX;vN5=normal;");
    let f=rp(q.fragmentShader,"void main() {",GLA(c)+"void main() {");f=rp(f,"#include <alphatest_fragment>","{vec3 fc=diffuseColor.rgb;skin(fc);diffuseColor.rgb=fc;}\n#include <alphatest_fragment>");f=rp(f,"#include <lights_lambert_fragment>","totalEmissiveRadiance+=fE;\n#include <lights_lambert_fragment>");f=rp(f,"/*PM*/1.","(1.-fM)");f=rp(f,"/*RF*/1.","max(1.-fM,fG)");q.fragmentShader=rp(f,"float fr=.05+.95*pow(1.-nv,5.)","float fr=fF+(1.-fF)*pow(1.-nv,5.)")};
@@ -323,7 +323,7 @@ void skin(inout vec3 c){fM=0.;fG=0.;fF=.05;fE=vec3(0.);float P=vX.x,T=vTi;vec3 p
 
  /* ---------- saved choices: body, LED, brightness, wheels ---------- */
  const opt=k=>{const c=C4[k],o=(zt.c4||{})[k]||{};return{b:o.b||c.col,l:o.l||c.led,w:o.w||c.wh,p:o.p??1}};
- UP.opt4=opt;UP.set4=(k,o)=>{zt.c4=Object.assign({},zt.c4);zt.c4[k]=Object.assign({},zt.c4[k],o);pn.set("cfg",zt)};
+ const ov=v=>v.o4||opt(v.k);UP.opt4=opt;UP.set4=(k,o)=>{zt.c4=Object.assign({},zt.c4);zt.c4[k]=Object.assign({},zt.c4[k],o);pn.set("cfg",zt)};
 
  /* ---------- assembly ---------- */
  const M4={};const model4=k=>{if(M4[k])return M4[k];const t5=performance.now(),c=C4[k],S=shell(c,HQ?1:.80),K=cabin(c,S,HQ?1:.85);c.kk=K.k;const b=new Bld,gl=new Bld,X5=(K5,k5)=>[K5.x[k5*3],K5.x[k5*3+1],K5.x[k5*3+2]];
@@ -352,8 +352,8 @@ void skin(inout vec3 c){fM=0.;fG=0.;fF=.05;fE=vec3(0.);float P=vX.x,T=vTi;vec3 p
   const g=v.gl4=new B.Mesh(gGeo(),gMat());g.frustumCulled=!1;g.renderOrder=3;g.visible=!1;v.gx=null};
  const un0=UP.un;UP.un=v=>{un0(v);if(v.fl4){for(const m of v.fl4.children)m.material.dispose();v.fl4=null}if(v.gl4){v.gl4.removeFromParent();v.gl4.geometry.dispose();v.gl4.material.dispose();v.gl4=null}v.k4=null};
  const pl0=UP.place;UP.place=v=>{pl0(v);if(v.V.x4&&v.spR)for(const i of[2,3])v.w[i].children[0].rotation.x=v.spin+v.spR};
- const LVN=[0,.38,1],cc4=new B.Color;UP.led4=v=>{const o=opt(v.k),u=v.k4;u&&(cc4.set(o.l),u.uLed.value.set(cc4.r,cc4.g,cc4.b,LVN[Math.round((o.p??1)*2)]??1),u.uWc.value.set(o.w));return o};
- UP.look4=()=>{for(const v of M.vehs)if(v.k4&&!v.dead){v.tint.value.set(opt(v.k).b);v.k4.uWc.value.set(opt(v.k).w)}};
+ const LVN=[0,.38,1],cc4=new B.Color;UP.led4=v=>{const o=ov(v),u=v.k4;u&&(cc4.set(o.l),u.uLed.value.set(cc4.r,cc4.g,cc4.b,LVN[Math.round((o.p??1)*2)]??1),u.uWc.value.set(o.w));return o};
+ UP.look4=()=>{for(const v of M.vehs)if(v.k4&&!v.dead){const o=ov(v);v.tint.value.set(o.b);v.k4.uWc.value.set(o.w)}};
 
  /* ---------- engine, turbo, nitro, sliding ---------- */
  const own4=v=>v===z.car&&!z.seat,press=()=>Ct.nos||Ct.k.ShiftLeft||Ct.k.KeyN;
@@ -375,10 +375,10 @@ void skin(inout vec3 c){fM=0.;fG=0.;fF=.05;fE=vec3(0.);float P=vX.x,T=vTi;vec3 p
  let sm=0;const w5=(v,x,y,q)=>{const s=Math.sin(v.yaw),c=Math.cos(v.yaw);return[v.x+x*c+q*s,v.y+y-Math.sin(v.pitch)*q,v.z-x*s+q*c]};
  const tick0=UP.tick;UP.tick=s=>{tick0(s);const me=z.car,nt=M.sky.night||0,bl=UP.bt%.78<.42?1:0,dusk=.30+.70*Yt(nt*1.6);sm+=s;const puff=sm>.032;puff&&(sm=0);let hm=0;
   for(const v of M.vehs){if(!v.V.x4||!v.g)continue;const u=v.k4;if(!u)continue;const d=$hy(v.x-he.position.x,v.z-he.position.z);if(d>150){v.gl4&&(v.gl4.visible=!1);continue}const my=v===me,ok=!v.dead&&(v.hp>0||v.rem),o=UP.led4(v),lv=ok?u.uLed.value.w:0;u.uLed.value.w=lv;
-   const sg=my&&ok?UP.sig:0,hz=ok&&v.hp<v.V.hp*.12&&(my||v.rem)?3:sg;u.uK4.value.set(v.lh||0,v.lb||0,v.lr||0,dusk);u.uI4.value.set(bl*(hz===1||hz===3),bl*(hz===2||hz===3),ok?my||v.rem?1:.42:0,0);u.uG4.value.set(my?v.rpm||.1:0,my?v.speed*3.6:0,my?v.bo||0:0,my?v.no??1:0);
+   const sg=!ok?0:my&&!z.seat?UP.sig:v.rem?v.rs|0:0,hz=ok&&v.hp<v.V.hp*.12&&(my||v.rem)?3:sg;u.uK4.value.set(v.lh||0,v.lb||0,v.lr||0,dusk);u.uI4.value.set(bl*(hz===1||hz===3),bl*(hz===2||hz===3),ok?my||v.rem?1:.42:0,0);u.uG4.value.set(my?v.rpm||.1:0,my?v.speed*3.6:0,my?v.bo||0:0,my?v.no??1:0);
    const g=v.gl4;if(g){const on=lv>0&&d<95&&v.near.visible;g.visible=on;if(on){g.parent||In.add(g);g.position.set(v.x,v.y,v.z);g.material.uniforms.c.value.set(u.uLed.value.x,u.uLed.value.y,u.uLed.value.z,lv*mx(.34,.62,Yt(nt*1.5))*(1-Yt((d-60)/35)));const k=v.x*7+v.z*13+v.yaw*31+(v.pave?.5:0);if(v.gx===null||Math.abs(v.gx-k)>.02){v.gx=k;lay4(v)}}}
    if(d>70)continue;if(my&&!z.seat&&ok)hm=1;
-   const slip=v.air?0:Math.max(v.skid>.22?Math.min(1,v.skid*1.15):0,(v.ws||0)>9?Math.min(1,v.ws/26):0);
+   const slip=v.rem&&!(my&&!z.seat)?v.rsl||0:v.air?0:Math.max(v.skid>.22?Math.min(1,v.skid*1.15):0,(v.ws||0)>9?Math.min(1,v.ws/26):0);
    if(puff&&slip>.05&&(v.speed>1.5||(v.ws||0)>8))for(const x of slip>.45?[-1,1,-1,1]:[-1,1]){const p=w5(v,x*.80,.10,v.V.pos[2][2]-.12),pv=v.pave,q=slip*(pv?1:.75);M.fx.emit(p[0]+(R()-.5)*.25,p[1]+R()*.1,p[2]+(R()-.5)*.25,v.vx*.18+(R()-.5)*1.5,.5+R()*.9,v.vz*.18+(R()-.5)*1.5,.9+R()*1.2,.5,2.7+R()*1.3,pv?.86:.46,pv?.87:.39,pv?.89:.29,.46*q,-.35,1.1)}
    const hot=v.nx||v.pop>0;if(v.fl4){v.fl4.visible=!!hot;if(hot)for(const m of v.fl4.children)m.material.uniforms.k.value.set(v.nx?1:0,(v.nx?.85+R()*.45:.35+R()*.3),R())}if(hot){v.pop=(v.pop||0)-s;if(puff)for(const[x,y,,,q]of C4[v.k].ex){const p=w5(v,x,y,q-.35),b=Math.sin(v.yaw),e=Math.cos(v.yaw),k=3+R()*3;M.fx.emit(p[0],p[1],p[2],v.vx*.94-b*k+(R()-.5),R()*.9,v.vz*.94-e*k+(R()-.5),.12+R()*.2,.05,.02,3,1.6,.6,1,3,.4,1)}}
   }
