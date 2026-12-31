@@ -59,6 +59,8 @@
 
 ## Арены өгөгдөл
 
+`art/trailer/` нь тоглоомын 1 минутын трейлерийг зурдаг хэрэгсэл.
+
 `assets/photo/` дотор тоглоомын гэрэл зургууд бий. `art/photo/` дахь `sky.py`, `land.py`, `tiles.py`, `leaf.py`, `tree.js`, `tree.py` тэднийг эх зургаас нь дахин угсарна.
 Эх зургууд CC0 (чөлөөт) зөвшөөрөлтэй: [Poly Haven](https://polyhaven.com) (үүл, хана, зам, газар) ба [ambientCG](https://ambientcg.com) (өвс, навч, шилмүүс).
 
