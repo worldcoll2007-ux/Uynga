@@ -69,15 +69,15 @@ def mir(p):return p*N([-1,1,1])
 def arm(p,cloth=0):
     """left arm in its own frame: x along the bone from the shoulder, y up in the T pose, z forward"""
     q=(p-BP['uarmL'])@BR['uarmL'];U,W=.305,.262
-    d=cone(q,(.02,0,0),(U,0,.002),.049,.038)
+    d=cone(q,(.02,0,0),(U,0,.002),.049,.0385)
     d=smin(d,ell(q,(.018,.006,.0),(.092,.063,.068)),.03)                 # deltoid
     d=smin(d,ell(q,(.075,.012,.004),(.075,.042,.050)),.03)
-    d=smin(d,ell(q,(.178,.004,.020),(.094,.037,.038)),.022)              # biceps
-    d=smin(d,ell(q,(.150,-.004,-.022),(.102,.037,.038)),.022)            # triceps, long head
+    d=smin(d,ell(q,(.178,.004,.020),(.096,.037,.038)),.028)              # biceps
+    d=smin(d,ell(q,(.150,-.004,-.022),(.104,.037,.038)),.028)            # triceps, long head
     d=smin(d,ell(q,(.205,-.012,-.020),(.066,.026,.028)),.018)
-    d=smin(d,cone(q,(U,0,0),(U+W-.01,0,0),.0365,.0268),.025)              # forearm
-    d=smin(d,ell(q,(U+.060,.012,.010),(.084,.033,.031)),.022)
-    d=smin(d,ell(q,(U+.072,-.010,-.006),(.088,.028,.030)),.022)
+    d=smin(d,cone(q,(U,0,0),(U+W-.01,0,0),.0365,.0270),.026)              # forearm
+    d=smin(d,ell(q,(U+.076,.010,.010),(.092,.037,.036)),.024)
+    d=smin(d,ell(q,(U+.086,-.009,-.006),(.096,.033,.035)),.024)
     d=smin(d,ell(q,(U-.004,-.002,-.028),(.018,.016,.012)),.014)          # elbow
     w=q-N([U+W,0,0]);d=smin(d,ell(w,(-.004,0,0),(.032,.0208,.0300)),.02)
     return d
@@ -105,16 +105,19 @@ def jersey(p):
     loose=ell(q,(0,1.235,.004),(.178,.205,.134));d=smin(d,loose,.06);d=smin(d,ell(q,(0,1.40,.0),(.186,.21,.132)),.05)
     d=smin(d,cone(q,(.045,1.642,-.040),(.150,1.600,-.026),.053,.054),.03);d=smin(d,ell(q,(0,1.590,-.066),(.075,.075,.040)),.04)
     # soft folds
-    y=p[...,1];x=p[...,0];f=.0028*np.sin(y*46+x*9+1.3*np.sin(x*17))*np.clip((1.42-y)/.25,0,1)+.0022*np.sin(x*62+y*11+np.sin(y*21))*np.clip((1.36-y)/.2,0,1);return d-f
+    y=p[...,1];x=p[...,0];f=.0028*np.sin(y*46+x*9+1.3*np.sin(x*17))*np.clip((1.42-y)/.25,0,1)+.0022*np.sin(x*62+y*11+np.sin(y*21))*np.clip((1.36-y)/.2,0,1);k=ss(1.135,1.090,y);return d-f*(1-k)+.011*k
 def armhole(p):
     q=p.copy();q[...,0]=np.abs(q[...,0]);return ell(q,(.236,1.540,-.008),(.121,.142,.112))
 def neckhole(p):
-    x,y,z=p[...,0],p[...,1],p[...,2];a=ell(p,(0,1.742,-.012),(.082,.105,.080));b=ell(p,(0,1.650,.085),(.070,.115,.090));return np.minimum(a,b)
+    x,y,z=p[...,0],p[...,1],p[...,2];a=ell(p,(0,1.742,-.012),(.082,.105,.080));b=ell(p,(0,1.655,.085),(.070,.102,.090));return np.minimum(a,b)
+CR=.872 # height of the crotch seam
 def shorts(p,cut=.600):
     q=p.copy();q[...,0]=np.abs(q[...,0]);y=q[...,1]
     d=ell(q,(0,1.040,-.006),(.186,.130,.142));d=smin(d,ell(q,(.066,.985,-.070),(.104,.115,.096)),.05);t=np.clip((1.0-y)/.4,0,1);cx=.092+.022*t;cz=.004+.006*t
     rx=.098+.018*t;rz=.112+.012*t;e=np.sqrt(((q[...,0]-cx)/rx)**2+((q[...,2]-cz)/rz)**2);tube=np.maximum((e-1)*.105,y-1.01);d=smin(d,np.maximum(tube,(cut-.05)-y),.045)
-    a=np.arctan2(q[...,2]-cz,q[...,0]-cx);f=(.0055*np.sin(a*5+1.0+y*5)+.0035*np.sin(a*9+y*14))*np.clip((.98-y)/.3,0,1);return d-f
+    a=np.arctan2(q[...,2]-cz,q[...,0]-cx);f=(.0055*np.sin(a*5+1.0+y*5)+.0035*np.sin(a*9+y*14))*np.clip((.98-y)/.3,0,1)
+    # two separate legs below the crotch: without the gap the cloth between the thighs stretches like a skirt
+    d=d-f;k=ss(1.045,1.090,y);d=d*(1-k)+(jersey(p)-.0045)*k;xi=np.where(y<CR,.005+.013*np.clip((CR-y)/.26,0,1),.005-(y-CR)*1.6)-q[...,0];return -smin(-d,-xi,.012)
 def foot(p):
     """left shoe: x sideways, z forward, ground at y=0"""
     q=p-N([BP['footL'][0],0,0]);x,y,z=q[...,0],q[...,1],q[...,2]
@@ -133,7 +136,7 @@ def pad(p):
 # ---------- the hand, wrist at the origin, fingers along +x, palm down (-y), thumb forward (+z) ----------
 FJ=dict(A=.092,B=.128,T=(.030,-.004,.026))
 def hand(p):
-    d=ell(p,(.050,0,.0),(.058,.0145,.040));d=smin(d,cone(p,(-.010,0,0),(.03,0,0),.0215,.020),.018)
+    d=ell(p,(.050,0,.0),(.058,.0145,.040));d=smin(d,cone(p,(-.030,0,0),(.03,0,0),.0150,.0205),.018)
     d=smin(d,ell(p,(.082,.001,.0),(.018,.0125,.040)),.012);d=smin(d,ell(p,(.040,-.010,.024),(.034,.014,.018)),.012);d=smin(d,ell(p,(.040,-.009,-.024),(.034,.011,.014)),.012)
     for z,sp,L,r in((.0310,.10,(.040,.026,.022),.0092),(.0105,.03,(.045,.030,.023),.0095),(-.0100,-.05,(.042,.028,.022),.0092),(-.0295,-.16,(.032,.021,.019),.0080)):
         a=N([.090-abs(z)*.18,.002,z]);u=N([np.cos(sp),-.05,np.sin(sp)]);l=sum(L);b=a+u*L[0];c=b+u*L[1]+N([0,-.004,0]);e=c+u*(L[2]-r)+N([0,-.006,0])
@@ -190,16 +193,16 @@ def body(q=1.):
     W=wtorso(j[0]);ed=np.minimum(armhole(j[0]),neckhole(j[0]));u=.45*(1-ss(0,.05,armhole(j[0])))*ss(1.50,1.60,j[0][:,1])
     for i,S in enumerate('LR'):m=(j[0][:,0]>0)==(i==0);W[m]*=(1-u[m])[:,None];W[m,JX['delt'+S]]+=u[m]
     P.append(part(*j,W,1,0,None,ed/.05))
-    s=surf(shorts,(-.30,.52,-.22),(.30,1.20,.20),.009 if q>.5 else .013,n(4600));s=clip(*s,lambda p:np.minimum(p[:,1]-.600,1.105-p[:,1]))
-    W=np.where((s[0][:,0]>0)[:,None],wleg(s[0],1),swap(wleg(mir(s[0]),1)));c=ss(.03,0,np.abs(s[0][:,0]))*.5;W=W*(1-c)[:,None]+swap(W)*c[:,None];P.append(part(*s,W,2,0,None,(s[0][:,1]-.6)/.05))
+    s=surf(shorts,(-.30,.52,-.22),(.30,1.20,.20),.009 if q>.5 else .013,n(5400));s=clip(*s,lambda p:np.minimum(p[:,1]-.600,1.105-p[:,1]))
+    W=np.where((s[0][:,0]>0)[:,None],wleg(s[0],1),swap(wleg(mir(s[0]),1)));c=ss(.03,0,np.abs(s[0][:,0]))*.5*ss(CR-.030,CR+.012,s[0][:,1]);W=W*(1-c)[:,None]+swap(W)*c[:,None];P.append(part(*s,W,2,0,None,(s[0][:,1]-.6)/.05))
     f=surf(foot,(.0,-.006,-.12),(.2,.20,.25),.0045 if q>.5 else .007,n(1900));f=clip(*f,lambda p:.172-p[:,1]);W=np.zeros((len(f[0]),len(ALL)));t=ss(.105,.150,f[0][:,2]);k=ss(.115,.165,f[0][:,1]);W[:,JX['toeL']]=t;W[:,JX['footL']]=(1-t)*(1-k);W[:,JX['shinL']]=(1-t)*k
     p=part(*f,W,3,3,(f[0][:,2]+.1)/.32);p['mat']=np.where(f[0][:,1]<.030,4,3);P+=[p,flip(p,4)]
     c=surf(sock,(.02,.09,-.1),(.18,.32,.1),.006 if q>.5 else .009,n(620));c=clip(*c,lambda p:np.minimum(.297-p[:,1],p[:,1]-.125));p=part(*c,wleg(c[0]),5,3,(c[0][:,1]-.1)/.2);P+=[p,flip(p,4)]
     if q>.3:
         c=surf(pad,(.0,.42,-.1),(.2,.67,.12),.007 if q>.5 else .010,n(700));c=clip(*c,lambda p:.080-np.abs(p[:,1]-BP['shinL'][1]+.004));p=part(*c,wleg(c[0]),6,3,(c[0][:,1]-.45)/.2);P+=[p,flip(p,4)]
-    h=surf(hand,(-.04,-.04,-.07),(.22,.045,.09),.0032 if q>.5 else .005,n(1500));h=clip(*h,lambda p:p[:,0]+.006);v=h[0];W=np.zeros((len(v),len(ALL)))
+    h=surf(hand,(-.04,-.04,-.07),(.22,.045,.09),.0032 if q>.5 else .005,n(1500));h=clip(*h,lambda p:p[:,0]+.024);v=h[0];W=np.zeros((len(v),len(ALL)))
     th=ss(.0,.022,(v-N(FJ['T']))@N([.72,-.12,.68]))*ss(.028,.040,v[:,2])*(1-ss(.088,.100,v[:,0])*(1-ss(.046,.056,v[:,2])));a=ss(FJ['A']-.012,FJ['A']+.012,v[:,0])*(1-th);b=ss(FJ['B']-.009,FJ['B']+.009,v[:,0])*(1-th)
-    tw=1-ss(-.012,.030,v[:,0]);W[:,JX['thumbL']]=th;W[:,JX['finBL']]=a*b;W[:,JX['finAL']]=a*(1-b);W[:,JX['handL']]=(1-th-a)*(1-tw*.5);W[:,JX['twistL']]=(1-th-a)*tw*.5
+    tw=1-ss(-.030,.012,v[:,0]);W[:,JX['thumbL']]=th;W[:,JX['finBL']]=a*b;W[:,JX['finAL']]=a*(1-b);W[:,JX['handL']]=(1-th-a)*(1-tw);W[:,JX['twistL']]=(1-th-a)*tw
     B=BR['handL'];p=part(v@B.T+BP['handL'],h[1],h[2]@B.T,W,0,1,.97+0*v[:,0]);p['e']=np.clip(v[:,0]/.2,0,1);P+=[p,flip(p,2)]
     o=join(P)
     # shade between body parts: how open the space is around every point
@@ -208,6 +211,10 @@ def body(q=1.):
     ao=np.zeros(len(o['V']))
     for h in(.02,.05,.10):ao+=np.clip(solid(o['V']+o['G']*h)/h,0,1)/3
     o['ao']=np.where(o['t']>=.965,1,np.clip(.25+.75*ao,0,1));o['ao'][(o['mat']==2)&(o['V'][:,1]<.66)]=np.maximum(o['ao'][(o['mat']==2)&(o['V'][:,1]<.66)],.8)
+    m=(o['mat']==2)&(np.abs(o['V'][:,0])<.03)&(o['V'][:,1]<CR+.01);o['ao'][m]=np.maximum(o['ao'][m],.62)
+    # neighbours share their shade, so that single triangles do not show
+    E=np.concatenate([o['F'][:,[0,1]],o['F'][:,[1,2]],o['F'][:,[2,0]]]);n=len(o['V']);c=np.maximum(np.bincount(E.ravel(),minlength=n),1)
+    for _ in range(6):a=o['ao'];o['ao']=.4*a+.6*(np.bincount(E[:,0],a[E[:,1]],n)+np.bincount(E[:,1],a[E[:,0]],n))/c
     return o
 def pack4(W):
     i=np.argsort(-W,1)[:,:4];w=np.take_along_axis(W,i,1);w/=w.sum(1,keepdims=True);b=np.floor(w*255+.5).astype(int);b[:,0]+=255-b.sum(1);return i.astype(np.uint8),b.astype(np.uint8)

@@ -20,15 +20,20 @@ def meshes():
         o=A.body(q);L.append(geo(o['V'],o['G'],o['ao'],o['W'],o['mat'],o['rg'],o['t'],o['e'],o['F']));print('lod',q,L[-1]['n'],L[-1]['k']//3)
     head['lod']=L
 HS=[('me',0),('sum',2),('gan',4),('sar',3)]
+def edge(t):
+    """the head is closed at the back and along the parting: no skin-coloured pixels at the borders of the picture"""
+    t[:448,500:512]=t[:448,499:487:-1].copy();t[:165,0:9]=t[:165,17:8:-1].copy();return t
 def heads():
     d=json.load(open('/tmp/heads.json'));sheet=Image.open(os.path.join(H,'..','src','people.webp')).convert('RGB');tex=Image.new('RGB',(1024,1024));out=[]
     for k,(nm,i) in enumerate(HS):
-        cx,cy=(i%2)*1024,(i//2)*512;tex.paste(sheet.crop((cx,cy,cx+512,cy+512)),((k%2)*512,(k//2)*512));L=[]
+        cx,cy=(i%2)*1024,(i//2)*512;tex.paste(Image.fromarray(edge(np.array(sheet.crop((cx,cy,cx+512,cy+512))))),((k%2)*512,(k//2)*512));L=[]
         for l in range(3):
             q=d['L'][i*3+l];p=np.array(q['p']).reshape(-1,3);g=np.array(q['nn'],float).reshape(-1,4)[:,:3];u=np.array(q['u']).reshape(-1,2)/65535;F=np.array(q['i']).reshape(-1,3);b=np.array(q['b']).reshape(-1,4);w=np.array(q['w']).reshape(-1,4);mn=b[np.arange(len(p)),w[:,:3].argmax(1)]
             ok=((mn==2)|(p[:,1]>1.45))&(u[:,0]*2048-cx<519)&(p[:,1]>1.462);F=F[ok[F].all(1)];s,inv=np.unique(F,return_inverse=True);F=inv.reshape(-1,3);p,g,u=p[s],A.N(g[s]),u[s];g=K.nrm(g)
-            S=.930;V=(p-[0,1.495,0])*[S*.985,S,S*.97]+A.BP['head']+[0,-.004,-.006];n=len(V);W=np.zeros((n,len(A.ALL)));c=A.ss(1.705,1.750,V[:,1]);W[:,A.JX['head']]=c;W[:,A.JX['neck']]=1-c
-            uu=(u*[2048,2560]-[cx,cy])/512;U=(np.clip(uu,.002,.998)+[k%2,k//2])/2
+            S=.930;V=(p-[0,1.495,0])*[S*.985,S,S*.97]+A.BP['head']+[0,-.004,-.006];n=len(V)
+            # what is left of the old figure's shoulders goes into the neck of the athlete
+            m=(mn[s]!=2)&(V[:,1]<1.76);d1,G1=A.sdg(A.neck,V);V=V-G1*(np.maximum(d1-.002,0)*m*(1-A.ss(1.735,1.76,V[:,1])))[:,None];W=np.zeros((n,len(A.ALL)));c=A.ss(1.705,1.750,V[:,1]);W[:,A.JX['head']]=c;W[:,A.JX['neck']]=1-c
+            uu=(u*[2048,2560]-[cx,cy])/512;U=(np.clip(uu,.006,.994)+[k%2,k//2])/2
             bi,bw=A.pack4(W);a=np.zeros(n,dtype=[('p','<u2',4),('n','i1',4),('i','u1',4),('w','u1',4),('u','<u2',2)]);a['p'][:,:3]=np.clip((V-LO)/SZ*65535+.5,0,65535);a['n'][:,:3]=np.round(g*127);a['n'][:,3]=127;a['i']=bi;a['w']=bw;a['u']=np.round(U*65535)
             L.append(dict(v=put(a.tobytes()),i=put(F.astype('<u2').tobytes()),n=n,k=int(F.size)))
         out.append(L)
