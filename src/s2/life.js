@@ -54,6 +54,8 @@
   /* хүн бүр өөр цагт шилжинэ */if(a.sn!==sn){a.sW=(a.sW||0)+dt;if(!a.sn||a.sW>(ph==="rally"||ph==="serve"?.04+.10*q:.08+.35*q)){a.sn=sn;a.sW=0}}else a.sW=0;a.tn=tn;a.am=am;a.bnd=bd;a.swk=sk};
  /* алхам бүрийн өмнө */
  const think0=V.think;V.think=function(a,dt){think0.call(this,a,dt);if(!this.nt||1)this.mood(a,dt)};
+ /* оноо орсны дараа: яллагч нь оноо авсан хүн рүүгээ, алдсан нь урагшаа харна. Газарт байгаа бөмбөг рүү толгойгоо гудайлгахгүй */
+ const look0=V.look;V.look=function(a){look0.call(this,a);if(this.ph!=="dead"||a.act)return;const w=a.rw??a.w,l=a.lk,q=a.r5||0,c=a.team===this.won?a.pt5:null;if(c&&c!==a){l[0]=c.x;l[1]=1.62*c.s;l[2]=c.z;a.lkk=.7}else{l[0]=a.x+SI(w+(q-.5)*.8)*5;l[1]=c?1.75:.55+.9*q;l[2]=a.z+CO(w+(q-.5)*.8)*5;a.lkk=.55}};
  const pre0=V.pre;V.pre=function(...v){this.sl6=null;return pre0.apply(this,v)};
  const arms0=V.arms;V.arms=function(dt){for(const a of this.P){a.hup=0}arms0.call(this,dt);for(const a of this.P)a.arm5(dt,a.b.X)};
 
