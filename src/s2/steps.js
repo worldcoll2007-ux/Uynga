@@ -29,11 +29,11 @@
   /* хөдөлж эхлэх: хоцорсон хөл нь урагшилна, хажуу тийш бол түрүүлсэн хөл нь */
   if(this.mv5){if(sp<.18&&dsp<.15)this.mv5=0}else if(sp>.34||dsp>.6){this.mv5=1;const g=this.gf;if(g){const X=sp>.2?this.vx:this.dx,Z=sp>.2?this.vz:this.dz,q=i=>(g[i].X-this.x)*X+(g[i].Z-this.z)*Z,i=(q(0)<q(1))===(wS<.5)?0:1;this.ph=i?(this.gd+.5)%1:this.gd}}
   if(this.mv5)this.ph=(this.ph+rate*dt)%1;const ph=this.ph;
-  samp(C(this.st),this.it*(df?.8:1),T3);this.hI=T3.p[1];
+  if(this.sn&&this.stand)this.stand(dt,T3);else samp(C(this.st),this.it*(df?.8:1),T3);this.hI=T3.p[1];
   if(bk)lp(ball?"bdrib":"back",ph,P);else{lp(k1,ph,P);if(m>.01)mix(P,lp(k2,ph,T1),m);if(!ball&&e<v2){lp("jog",ph,T1);mix(P,T1,(1-m)*.9*ss(1.2,2.2,e),MASK.arms)}if(!ball){const A5=(.13+.17*ss(1,2.8,e))*(1-ss(3.6,5,e))*ss(.3,1,e),g=ph*2*PI;swing(P,1,-A5*CO(g-1.7)-.10);swing(P,0,A5*CO(g-1.7)-.10)}}
   if(wS>.01){const sd=ball&&e<2.4?"sdrib":"slide",mr=sd==="slide"?ls>0:ls<0;lp(sd,ph,T2,mr);/* бага хурдад дүүлэхгүй */T2.p[1]+=(this.hI-T2.p[1])*.75*ss(2.8,1.2,e);mix(P,T2,wS,df||ball?void 0:LOWM)}
   const wI=1-ss(.10,.80,sp);const lo=this.lo5=(this.lo5??.3)+((this.lo??.35)-(this.lo5??.3))*(1-Math.exp(-dt*5));
-  /* хүлээж зогсохдоо бага сууна, бөмбөг ойртоход доошилно */if(df){const u=.225*(1-lo);T3.p[1]+=u;P.p[1]+=u*.45*wS}
+  /* хүлээж зогсохдоо бага сууна, бөмбөг ойртоход доошилно */if(df){const u=.225*(1-lo);if(!this.sn)T3.p[1]+=u;P.p[1]+=u*.45*wS}
   if(wI>.001)mix(P,T3,wI);
   if(df&&wI<.99)mix(P,T3,(1-wI)*.85*ss(4.3,2.7,e),MASK.up);else if(ball&&wI<.99){/* дрибл: цээж нь урагш, доогуур */mix(P,T3,(1-wI)*.60*ss(4.6,2.4,e),MASK.up);P.p[1]-=.045*(1-wI)*ss(4.8,2.6,e)*(.5+.5*(this.low||0))}
   yaw(P,this.hy5*(1-wI))};
