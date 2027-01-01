@@ -1,0 +1,40 @@
+{
+ "id": "/?play=1",
+ "name": "УЯНГА GAME",
+ "short_name": "УЯНГА",
+ "description": "Уянга сумын нээлттэй ертөнц: зомби, машин, сагс, волейбол, найзуудтай онлайн.",
+ "lang": "mn",
+ "start_url": "/?play=1",
+ "scope": "/",
+ "display": "fullscreen",
+ "display_override": [
+  "fullscreen",
+  "standalone"
+ ],
+ "orientation": "landscape",
+ "background_color": "#14110d",
+ "theme_color": "#14110d",
+ "categories": [
+  "games"
+ ],
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "mask-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
